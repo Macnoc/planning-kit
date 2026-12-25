@@ -178,8 +178,12 @@ test("upgrade replaces what you left alone, keeps what you changed, and respects
   assert.equal(r.read("planning/STATUS.md"), status);
   assert.notEqual(r.manifest().version, "0.0.9");
 
-  // A second run has nothing left to do, and still reports the file you changed.
-  assert.match(r.kit("upgrade").out, /0 replaced, 0 added/);
+  // A second run has nothing left to do, and doesn't offer the same text again.
+  rmSync(path.join(r.root, "planning/guides/review.md.new"));
+  const again = r.kit("upgrade").out;
+  assert.match(again, /0 replaced, 0 added/);
+  assert.doesNotMatch(again, /you changed/);
+  assert.ok(!r.exists("planning/guides/review.md.new"));
 });
 
 test("upgrade needs an install, and refuses a manifest that names files outside", (t) => {

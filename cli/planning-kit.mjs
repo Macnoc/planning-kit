@@ -308,9 +308,11 @@ export function upgrade(root, options) {
       if (!options.dryRun) writeInside(root, rel, text, "replace");
       next.files[rel] = sha256(text);
       replaced.push(rel);
-    } else {
-      // Changed by the project, or never recorded: the project's version stays.
+    } else if (installed !== sha256(text)) {
+      // Changed by the project, or never recorded: the project's version stays. The hash of
+      // what was offered is recorded, so the same text is not offered again next time.
       if (!options.dryRun) writeInside(root, `${rel}.new`, text, "replace");
+      next.files[rel] = sha256(text);
       conflicts.push(rel);
     }
   }

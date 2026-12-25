@@ -8,6 +8,8 @@ makes `upgrade` or an existing planning folder behave differently is a new major
 - `--dry-run` works for `log`, `adr` and `ask`. They wrote anyway.
 - `ask` counts questions written as `**Q30 A title**`, so an id from an older list is not used
   twice.
+- `upgrade` puts a `.new` file beside a file you changed only when the kit's own text has
+  changed since the last time.
 
 ## 0.1.0, 2026-12-25
 

@@ -4,8 +4,8 @@ Each phase ends with something a user can use. The task lists are in `phases/`.
 
 | Phase            | Goal                                               | Done when                                              | State  |
 | ---------------- | -------------------------------------------------- | ------------------------------------------------------ | ------ |
-| P0 First release | Anyone can install the kit with one command        | 0.1.0 is on npm, CI is green on three systems, the kit is listed under Labs | Active |
-| P1 Reach         | People who would use it find it                    | It is in the plugin directory and a skills registry, and ten projects outside Macnoc use it | Next |
+| P0 First release | Anyone can install the kit with one command        | 0.1.0 is on npm, CI is green on three systems, the kit is listed under Labs | Done 2026-12-25 |
+| P1 Reach         | People who would use it find it                    | It is in the plugin directory and a skills registry, and ten projects outside Macnoc use it | Active |
 | P2 Depth         | It fits the projects that the first users brought  | The open issues from P1 that more than one project hit are closed | Later |
 
 ## Why this order

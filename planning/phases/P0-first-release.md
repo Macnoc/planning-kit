@@ -4,8 +4,3 @@
 **Done when:** 0.1.0 is on npm, CI is green on Linux, macOS and Windows, and the kit is
 listed under Labs on macnoc.com.
 **Decisions:** 0001 to 0010.
-
-## Release
-
-- [ ] The owner has reviewed the copy and answered Q1 and Q3
-- [ ] The kit is listed under Labs on macnoc.com

@@ -5,16 +5,12 @@ Things only the owner can do, in one place. Decisions that wait on an answer are
 
 ## Now
 
-- [ ] Read `README.md` and `template/planning/guides/macnoc.md`. Is every statement about
-      Macnoc right, and does the tone sound like Macnoc?
 - [ ] Spot-check the table in `docs/agents.md` for the tools you use. Rows marked "Summary"
       could not be read at the source.
-- [ ] Answer Q1 in `questions.md`.
 
 ## Before the launch
 
-- [ ] On GitHub: add topics (`agents-md`, `claude-code`, `cursor`, `coding-agents`, `adr`) and a
-      description, protect `main`.
+- [ ] On GitHub: protect `main` against force pushes and deletion.
 - [ ] Add a square PNG of the Macnoc mark, 512 pixels or larger, as
       `.claude-plugin/icon.png`. The plugin directory takes the icon once, at first submission.
 

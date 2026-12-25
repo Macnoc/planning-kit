@@ -16,3 +16,5 @@ Finished tasks, moved here from `phases/P0-first-release.md` by `plan tidy`. Col
 
 - [x] `npx github:macnoc/planning-kit init` works from the public repository
 - [x] 0.1.0 is published to npm, and `npx planning-kit init` works in an empty folder
+- [x] The owner has reviewed the copy and answered Q1 and Q3 (2026-12-25)
+- [x] The kit has its own page on macnoc.com (2026-12-25)

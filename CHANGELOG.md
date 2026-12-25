@@ -3,6 +3,10 @@
 What changed for people who use the kit. Versions follow semantic versioning: a change that
 makes `upgrade` or an existing planning folder behave differently is a new major version.
 
+## Unreleased
+
+- `LICENSE` names the copyright holder by registered business name. The licence is still MIT.
+
 ## 0.1.1, 2026-12-25
 
 - `--dry-run` works for `log`, `adr` and `ask`. They wrote anyway.

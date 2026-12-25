@@ -1,6 +1,6 @@
 # STATUS
 
-**Phase:** P0 First release (`phases/P0-first-release.md`)
+**Phase:** P1 Reach (`phases/P1-reach.md`)
 
 ## Now
 
@@ -23,19 +23,20 @@
 
 ## Next
 
-1. The owner reads the README and the Macnoc guide, and answers Q1.
-2. Run the new kickoff on one more project, of a kind not tried yet.
+1. Run the new kickoff on one more project, of a kind not tried yet.
 
 ## Waiting on the owner
 
-- Review the copy, and the steps before the launch. The list is in `owner.md`.
+- The steps before and after the launch. The list is in `owner.md`.
 
 ## Blocked
 
-- Telling people about the kit, on the owner's review (Q1).
+- Nothing.
 
 ## Log
 
+- 2026-12-25: The owner reviewed the copy, and LICENSE names the registered business. The kit can be
+  told about.
 - 2026-12-25: Releases v0.1.0 and v0.1.1 on GitHub, private vulnerability reporting on, the kit's
   page on macnoc.com. macOS green.
 - 2026-12-25: Published 0.1.1 to npm: four fixes from the first conversion of a real project.
@@ -47,4 +48,3 @@
 - 2026-12-25: First CI run: 9 of 10 jobs green, macOS on Node 24 still queued. Install from GitHub
   works.
 - 2026-12-25: Pushed 0.1.0 to the public repository Macnoc/planning-kit.
-- 2026-12-25: Built 0.1.0: tool, installer, templates, plugin, docs (ADR 0001 to ADR 0009).

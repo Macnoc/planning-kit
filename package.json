@@ -1,6 +1,6 @@
 {
   "name": "planning-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Project memory for coding agents that stays small: AGENTS.md, a planning folder with budgets, and a check that holds them.",
   "keywords": ["agents", "agents-md", "claude-code", "cursor", "copilot", "codex", "planning", "adr", "project-memory", "starter-kit"],
   "license": "MIT",

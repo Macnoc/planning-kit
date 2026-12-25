@@ -18,12 +18,12 @@
 ## Not live yet
 
 - On `main` and not on npm: `init --dry-run` names the files, paths take `{a,b}`, and the name in
-  `LICENSE` (`CHANGELOG.md` → Unreleased).
+  `LICENSE` (`CHANGELOG.md` → 0.1.2).
 - Nobody outside Macnoc has used the kit.
 
 ## Next
 
-1. Release 0.1.2 with what is under Unreleased (ADR 0010). The owner confirms it.
+1. Publish 0.1.2 to npm (ADR 0010). The owner confirms it.
 
 ## Waiting on the owner
 

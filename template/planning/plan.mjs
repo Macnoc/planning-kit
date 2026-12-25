@@ -31,7 +31,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 
 /** Column where `log` and `ask` wrap what they write. */
 const WIDTH = 100;

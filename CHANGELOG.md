@@ -3,7 +3,7 @@
 What changed for people who use the kit. Versions follow semantic versioning: a change that
 makes `upgrade` or an existing planning folder behave differently is a new major version.
 
-## Unreleased
+## 0.1.2, 2026-12-25
 
 - `init --dry-run` names every file it would write.
 - Paths in `plan.config.json`, in front matter and in `--paths` take a choice: `src/{lib,main}.rs`.

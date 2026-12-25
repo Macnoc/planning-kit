@@ -7,7 +7,3 @@ write the answer on the item, tick it, and turn a lasting answer into a decision
 - [ ] **Q1** Who holds the copyright in `LICENSE`? It says "Macnoc" now.
       Recommendation: keep "Macnoc" if that is a name you may trade under, otherwise your
       registered business name. Blocks: telling people about the repository.
-- [ ] **Q3** May the README tell that Macnoc's own status file grew from 60 lines to 111 in
-      ten days? It comes from Macnoc's private planning folder.
-      Recommendation: yes. It is the reason the kit exists, and it is the line people will
-      repeat. Blocks: telling people about the repository.

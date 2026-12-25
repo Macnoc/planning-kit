@@ -6,8 +6,8 @@
 
 - Version 0.1.1 is on npm as `planning-kit`, from commit `2b8b3c8`: the tool, the installer (`init`,
   `upgrade`), five guides, nine profiles, the kickoff, a Claude Code plugin with two skills.
-- CI is green on Linux and Windows with Node 20, 22 and 24 (macOS: see below). The installed tool was also
-  run under Bun.
+- CI has passed on Linux, macOS and Windows with Node 20, 22 and 24. The installed tool was also run
+  under Bun. Releases `v0.1.0` and `v0.1.1` are on GitHub.
 - The kickoff has been run to the end by an agent on scratch copies of two projects: a Go
   library, and a web monorepo that had its own planning folder. Both ended with a green check.
   What they stumbled on is fixed.
@@ -16,8 +16,6 @@
 
 ## Not live yet
 
-- 0.1.0 and 0.1.1 have not been tested on macOS: GitHub had no machine for those CI jobs. The
-  version before them was green there.
 - The kickoff text was rewritten after those two trials. The new text has not been run by an
   agent yet.
 - The plugin passes `claude plugin validate .`. It has not been installed from a marketplace.
@@ -25,9 +23,8 @@
 
 ## Next
 
-1. The owner reads the README and the Macnoc guide, and answers Q1 and Q3.
+1. The owner reads the README and the Macnoc guide, and answers Q1.
 2. Run the new kickoff on one more project, of a kind not tried yet.
-3. List the kit under Labs on macnoc.com.
 
 ## Waiting on the owner
 
@@ -35,10 +32,12 @@
 
 ## Blocked
 
-- Telling people about the kit, on the owner's review (Q1 and Q3).
+- Telling people about the kit, on the owner's review (Q1).
 
 ## Log
 
+- 2026-12-25: Releases v0.1.0 and v0.1.1 on GitHub, private vulnerability reporting on, the kit's
+  page on macnoc.com. macOS green.
 - 2026-12-25: Published 0.1.1 to npm: four fixes from the first conversion of a real project.
 - 2026-12-25: Tried on Macnoc's own repository. Fixed: --dry-run for log, adr and ask, and question
   ids from older lists (0.1.1, not on npm).

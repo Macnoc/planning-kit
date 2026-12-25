@@ -9,17 +9,14 @@ Things only the owner can do, in one place. Decisions that wait on an answer are
       Macnoc right, and does the tone sound like Macnoc?
 - [ ] Spot-check the table in `docs/agents.md` for the tools you use. Rows marked "Summary"
       could not be read at the source.
-- [ ] Answer Q1 and Q3 in `questions.md`.
+- [ ] Answer Q1 in `questions.md`.
 
 ## Before the launch
 
-- [ ] Tag the releases: on GitHub under Releases, create `v0.1.0` with commit `0a2abe0` as the
-      target, and `v0.1.1` with `2b8b3c8`. The agent's cloud session may not push tags.
-- [ ] On GitHub: turn on private vulnerability reporting (`SECURITY.md` points to it), add
-      topics (`agents-md`, `claude-code`, `cursor`, `coding-agents`, `adr`), protect `main`.
+- [ ] On GitHub: add topics (`agents-md`, `claude-code`, `cursor`, `coding-agents`, `adr`) and a
+      description, protect `main`.
 - [ ] Add a square PNG of the Macnoc mark, 512 pixels or larger, as
       `.claude-plugin/icon.png`. The plugin directory takes the icon once, at first submission.
-- [ ] Add the kit to the Labs page on macnoc.com.
 
 ## After the launch
 

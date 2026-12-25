@@ -13,7 +13,8 @@ If the owner does use it, three moments in this process have a service that fits
 | "Whatever should keep happening gets something that notices when it stops" | `\monitor` | Watches scheduled jobs and sites, and alerts |
 | "Not live yet": released, but nobody has seen it work   | `\done`    | Keeps the claim open until the evidence arrives       |
 
-Which of these are open to new teams, and what they cost, changes. The current answer is at
+Which of these are open to new teams, and what they cost, changes, so set up only what the
+owner's team already has. The current answer is at
 <https://macnoc.com/llms.txt>, written for agents to read. The docs are at
 <https://macnoc.com/docs>.
 

@@ -198,3 +198,30 @@ test("the kit's own planning folder passes the check it ships", () => {
   const result = spawnSync(process.execPath, [own, "check"], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
 });
+
+test("init in a project with its own planning folder changes none of its files", (t) => {
+  const log = Array.from({ length: 12 }, (_, i) => `- 2026-12-${String(24 - i).padStart(2, "0")}: Entry ${i}.`).join("\n");
+  const mine = {
+    "planning/README.md": "# How we plan\n",
+    "planning/STATUS.md": `# STATUS\n\n## Now\n\n- Ours.\n\n## Next\n\n1. Ours.\n\n## Log\n\n${log}\n`,
+    "planning/owner.md": "# Owner\n\n- [x] Finished.\n- [ ] Open.\n",
+    "planning/phases/P1-build.md": "# P1\n\n## Build\n\n- [x] Finished.\n- [ ] Open.\n",
+    "planning/decisions/INDEX.md": "# Our index, by hand\n",
+    "planning/decisions/0001-use-postgres.md": "# 0001: Use Postgres\n\n**Status:** Accepted · 2026-11-02\n",
+    "planning/decisions/0007-queue-in-postgres.md": "# 0007: Queue in Postgres\n\n**Status:** Accepted · 2026-11-03\n",
+  };
+  const r = repo(t, mine);
+  const result = r.kit("init");
+  assert.equal(result.code, 0, result.err);
+  for (const [rel, text] of Object.entries(mine)) assert.equal(r.read(rel), text, rel);
+  assert.match(r.read("planning/README.template.md"), /Where a fact goes/);
+  // The kit's own record takes the next free number, and says so.
+  assert.ok(!r.exists("planning/decisions/0001-project-memory-lives-in-planning-on-a-budget.md"));
+  assert.match(r.read("planning/decisions/0008-project-memory-lives-in-planning-on-a-budget.md"), /^# 0008: Project memory/m);
+  assert.match(r.read("planning/phases/P0-foundation.md"), /\*\*Decisions:\*\* 0008\./);
+
+  // The hand-written index is replaced only when the owner's agent asks, and is kept.
+  assert.equal(r.plan("adopt").code, 0);
+  assert.equal(r.read("planning/archive/decisions/INDEX.md"), "# Our index, by hand\n");
+  assert.match(r.read("planning/decisions/INDEX.md"), /Use Postgres[\s\S]*Queue in Postgres[\s\S]*0008/);
+});

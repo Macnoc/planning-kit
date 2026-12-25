@@ -55,6 +55,9 @@ Every fact has one home, and other files point to it. `STATUS.md` is a page of p
   - Write one when a choice binds later work or reverses an earlier one. When the decision
     stands and a detail moved, amend it. A bug's story is not a decision.
   - `plan adr "<title>" --supersedes 12` retires the old record in the same step.
+  - `--proposed` is for a decision that waits on the owner, or that you read out of the code
+    and nobody has confirmed. After the yes, change its `status` to accepted and run
+    `plan tidy`.
 - **Questions** carry an id (`Q7`), a recommendation and what they block. When the owner
   answers, write the answer on the item, turn a lasting answer into a decision record, and
   tick it. `plan tidy` archives it.
@@ -69,6 +72,21 @@ Every fact has one home, and other files point to it. `STATUS.md` is a page of p
 `plan.mjs` is one file without dependencies. It needs Node 20 or newer (Bun runs it too),
 uses no network and starts no process. `node planning/plan.mjs help` lists the commands.
 
-Nothing here depends on it to be understood. Where no runtime is at hand, follow the
+`plan.config.json` changes its defaults. A key the tool doesn't know is an error.
+
+| Key               | What it sets                                                               |
+| ----------------- | -------------------------------------------------------------------------- |
+| `budgets`         | Most lines in a file, by path or glob from this folder. `null` removes one |
+| `maxChars`        | Most characters in a file (`"../AGENTS.md": 12000`)                        |
+| `hot`, `hotTokens` | The files every session reads, and the most tokens they may add up to     |
+| `log`             | `keep` entries in `STATUS.md`, `maxLines` for each                         |
+| `tags`            | The only tags decisions may carry. Empty allows any                        |
+| `indexShardAbove` | Above this many decisions in force, the index is split by tag              |
+| `context`         | Files of the project, as globs from the repository root, and the documents that govern them, as paths from this folder: `"src/api/**": ["guides/profiles/backend-api.md"]` |
+
+`.kit.json` lists the kit's own files so that `planning-kit upgrade` knows which ones you
+changed. It is not edited by hand, also not when you delete one of them.
+
+Nothing here depends on the tool to be understood. Where no runtime is at hand, follow the
 conventions by hand: add the log line, move what is finished to the archive, add the new
 decision to `decisions/INDEX.md`. CI still runs the check.

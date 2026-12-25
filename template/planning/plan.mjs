@@ -409,6 +409,28 @@ export class Changes {
     this.notes.push(note);
   }
 
+  /**
+   * Lines that are in the files on disk and would be in none of the changed files. Commands
+   * that only move text call this before they write, so that a mistake in the moving stops
+   * the command and not somebody's notes. Blank lines and the generated index don't count,
+   * and a heading may be dropped when the same heading is in the place its items went.
+   * @returns {string[]}
+   */
+  lost() {
+    /** @type {Map<string, number>} */
+    const count = new Map();
+    const add = (/** @type {Doc | null} */ doc, /** @type {number} */ by) => {
+      if (!doc || doc.lines[0] === GENERATED) return;
+      for (const line of doc.lines.map((text) => text.trim()).filter(Boolean)) {
+        if (HEADING.test(line) && by < 0 && count.has(line)) continue;
+        count.set(line, (count.get(line) ?? 0) + by);
+      }
+    };
+    for (const doc of this.pending.values()) add(doc, 1);
+    for (const rel of this.pending.keys()) add(readDoc(resolveRel(this.ctx, rel)), -1);
+    return [...count].filter(([, n]) => n < 0).map(([line]) => line);
+  }
+
   apply() {
     for (const [rel, doc] of this.pending) {
       const file = resolveRel(this.ctx, rel);
@@ -931,6 +953,30 @@ function monthArchive(changes, month) {
 }
 
 /**
+ * Puts one entry in an archive's `## Log`, ahead of the first entry that isn't newer.
+ * @param {string[]} lines @param {{ date: string, lines: readonly string[] }} entry
+ */
+function insertLogEntry(lines, entry) {
+  const mask = fenceMask(lines);
+  const start = lines.findIndex((_, i) => {
+    const heading = headingAt(lines, i, mask);
+    return heading?.level === 2 && heading.text === "Log";
+  });
+  if (start !== -1) {
+    const next = lines.findIndex((_, i) => i > start && (headingAt(lines, i, mask)?.level ?? 9) <= 2);
+    const older = listItems(lines, start + 1, next === -1 ? lines.length : next, mask).find((item) => {
+      const date = entryDate(lines[item.start] ?? "");
+      return date !== null && date <= entry.date;
+    });
+    if (older) {
+      lines.splice(older.start, 0, ...entry.lines);
+      return;
+    }
+  }
+  appendUnder(lines, "## Log", entry.lines);
+}
+
+/**
  * Moves log entries past the newest few out of STATUS and into the archive of their month,
  * newest first there too.
  * @param {Ctx} ctx @param {Changes} changes
@@ -951,24 +997,12 @@ function rotateLog(ctx, changes) {
 
   for (const month of new Set(overflow.map((entry) => entry.date.slice(0, 7)))) {
     const archive = monthArchive(changes, month);
-    const archiveMask = fenceMask(archive.lines);
-    const existing = findSection(archive.lines, "Log", archiveMask);
-    const kept = existing
-      ? listItems(archive.lines, existing.start + 1, existing.end, archiveMask).map((item) => ({
-          date: entryDate(archive.lines[item.start] ?? "") ?? "",
-          lines: archive.lines.slice(item.start, item.end),
-        }))
-      : [];
-    // Entries that leave STATUS now are newer than those that left before. The sort is
-    // stable, so on the same date they stay ahead.
-    const merged = [...overflow.filter((entry) => entry.date.startsWith(month)), ...kept].sort(
-      (a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0),
-    );
-    const body = merged.flatMap((entry) => entry.lines);
-    if (existing) {
-      const tail = existing.end < archive.lines.length ? [""] : [];
-      archive.lines.splice(existing.start + 1, existing.end - existing.start - 1, "", ...body, ...tail);
-    } else appendUnder(archive.lines, "## Log", body);
+    const entries = overflow
+      .filter((entry) => entry.date.startsWith(month))
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    // Each entry is put in its place, oldest first. The section is never rebuilt, because it
+    // may hold text a person wrote.
+    for (const entry of entries.reverse()) insertLogEntry(archive.lines, entry);
     changes.write(`archive/${month}.md`, archive);
   }
   status.lines = cut(status.lines, overflow);
@@ -1046,20 +1080,34 @@ function sweepPhase(changes, rel) {
   changes.note(`${rel}: ${done.length} finished ${plural(done.length, "task", "tasks")} moved to ${recordRel}`);
 }
 
-/** @param {Ctx} ctx @param {Changes} changes */
-function rebuildIndexes(ctx, changes) {
+/**
+ * Writes the decision index. A file in its place that this tool did not write is somebody's
+ * own index: it moves to the archive, because nothing here deletes what a person wrote.
+ * @param {Ctx} ctx @param {Changes} changes
+ */
+export function rebuildIndexes(ctx, changes) {
   const pending = [...changes.pending.keys()].some((rel) => rel.startsWith("decisions/"));
   if (!pending && !existsSync(path.join(ctx.dir, "decisions"))) return;
   const wanted = renderIndexes(ctx, loadDecisions(ctx, changes).adrs);
   let changed = 0;
+  /** @param {string} rel @param {Doc | null | undefined} current */
+  const keepOwn = (rel, current) => {
+    if (!current || current.lines[0] === GENERATED) return;
+    let kept = `archive/${rel}`;
+    for (let n = 2; changes.read(kept); n++) kept = `archive/${rel.replace(/\.md$/, `-${n}.md`)}`;
+    changes.write(kept, current);
+    changes.note(`${rel}: written by hand, moved to ${kept}`);
+  };
   for (const [rel, lines] of wanted) {
     const current = changes.read(rel);
     if (current && current.lines.join("\n") === lines.join("\n")) continue;
+    keepOwn(rel, current);
     changes.write(rel, { lines, eol: current?.eol ?? "\n" });
     changed++;
   }
   for (const rel of existingIndexFiles(ctx)) {
     if (wanted.has(rel)) continue;
+    keepOwn(rel, changes.read(rel));
     changes.remove(rel);
     changed++;
   }
@@ -1358,6 +1406,9 @@ const ADR_TEMPLATE = [
   "What it costs, what it rules out, what to watch for.",
 ];
 
+/** Longest file name made from a title, without the number and the extension. */
+const SLUG_MAX = 60;
+
 /** @param {string} title */
 export function slugify(title) {
   const slug = title
@@ -1365,10 +1416,12 @@ export function slugify(title) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60)
-    .replace(/-+$/, "");
-  return slug === "" ? "decision" : slug;
+    .replace(/^-+|-+$/g, "");
+  if (slug === "") return "decision";
+  if (slug.length <= SLUG_MAX) return slug;
+  // Cut between words. A single word longer than the limit is the only one cut inside.
+  const end = slug.lastIndexOf("-", SLUG_MAX);
+  return slug.slice(0, end > 0 ? end : SLUG_MAX);
 }
 
 /**
@@ -1483,9 +1536,10 @@ export function adopt(ctx) {
     // The status is on the line that says "Status", or just under a heading that does.
     const said = at === -1 ? "" : head.slice(at, at + 3).join(" ").replace(/^[\s>*_#-]*status\W*/i, "");
     // "Accepted, supersedes 0003" is accepted: the word that comes first is the status.
-    const status = STATUS_WORDS.map(([name, word]) => /** @type {const} */ ([name, said.search(word)]))
+    const statuses = STATUS_WORDS.map(([name, word]) => /** @type {const} */ ([name, said.search(word)]))
       .filter(([, index]) => index !== -1)
-      .sort((a, b) => a[1] - b[1])[0]?.[0];
+      .sort((a, b) => a[1] - b[1]);
+    const status = statuses[0]?.[0];
     const found = (said.match(/\b\d{4}-\d{2}-\d{2}\b/) ?? head.join(" ").match(/\b\d{4}-\d{2}-\d{2}\b/))?.[0];
     const date = found !== undefined && isDate(found) ? found : undefined;
     const by = status === "superseded" ? /\b(?:superseded|replaced)\s+by\D{0,12}(\d{1,4})\b/i.exec(said)?.[1] : undefined;
@@ -1495,10 +1549,13 @@ export function adopt(ctx) {
     changes.write(rel, { lines: [...front, "---", "", ...doc.lines], eol: doc.eol });
     const guesses = [status ? "" : "status", date ? "" : "date"].filter(Boolean);
     if (guesses.length > 0) guessed.push(`${rel} (${guesses.join(" and ")})`);
+    // "Accepted for DNS, proposed for storage", or a part that a later record replaced.
+    else if (statuses.length > 1) guessed.push(`${rel} (says ${statuses.map(([name]) => name).join(" and ")})`);
   }
   if (unread.length > 0) {
     changes.note(`decisions: ${unread.length} ${plural(unread.length, "record", "records")} given front matter`);
     for (const entry of guessed) changes.note(`guessed, have a look: ${entry}`);
+    changes.note("next, fill in tags and paths on the records that govern code: `context` finds them by paths");
     rebuildIndexes(ctx, changes);
   }
   return changes;
@@ -1519,7 +1576,8 @@ export function adopt(ctx) {
  */
 
 /**
- * Ranked full-text search over the planning folder, archive included. It says which
+ * Ranked full-text search over the planning folder, archive included, and the root files that
+ * are read every session (AGENTS.md). It says which
  * decisions are no longer in force and lists them last, which a plain grep can't: a rule
  * taken from a superseded record is the most expensive kind of wrong.
  * @param {Ctx} ctx @param {readonly string[]} terms
@@ -1535,7 +1593,8 @@ export function search(ctx, terms, options = {}) {
 
   /** @type {(Hit & { all: boolean })[]} */
   const hits = [];
-  for (const rel of listMarkdown(ctx)) {
+  const rootFiles = ctx.config.hot.filter((rel) => rel.startsWith("../"));
+  for (const rel of [...rootFiles, ...listMarkdown(ctx)]) {
     if (isScaffold(rel) || (scope && !rel.startsWith(`${scope}/`) && rel !== scope)) continue;
     const doc = readDoc(resolveRel(ctx, rel));
     if (!doc) continue;
@@ -1683,7 +1742,7 @@ Every session
   check                                  budgets, shapes, links, index, secrets (exit 1 on a problem)
 
 Deciding and asking
-  adr "<the decision in one line>" [--tags a,b] [--paths "src/api/**"] [--supersedes 12] [--proposed]
+  adr "<the decision in one line>" [--tags a,b] [--paths "src/api/**,src/db/**"] [--supersedes 12] [--proposed]
   ask "<question>" --rec "<your recommendation>" [--blocks "<what waits on it>"]
 
 Moving in
@@ -1736,8 +1795,16 @@ function commaList(value) {
   return (value ?? "").split(",").map((entry) => entry.trim()).filter(Boolean);
 }
 
-/** @param {Changes} changes @param {boolean} dryRun */
-function finish(changes, dryRun) {
+/**
+ * Writes the changes, or only says what they are.
+ * @param {Changes} changes @param {boolean} dryRun
+ * @param {boolean} [movesOnly]  The command may move text but not remove any.
+ */
+function finish(changes, dryRun, movesOnly = false) {
+  const lost = movesOnly ? changes.lost() : [];
+  if (lost.length > 0) {
+    throw new Error(`stopped before writing: this would have lost "${lost[0]}". Nothing was changed. Please report it`);
+  }
   if (!dryRun) changes.apply();
   for (const note of changes.notes) console.info(`planning: ${dryRun ? "would: " : ""}${note}`);
 }
@@ -1764,6 +1831,7 @@ export function main(argv) {
     case "check": {
       const { problems, notes } = check(ctx);
       for (const problem of problems) console.error(`planning: ${printable(problem)}`);
+      if (problems.length > 0) for (const note of notes.slice(1)) console.error(`planning: ${note}`);
       if (problems.length > 0) {
         console.error(`planning: ${problems.length} ${plural(problems.length, "problem", "problems")}. Budgets and where things go: ${ctx.name}/README.md`);
         return 1;
@@ -1775,17 +1843,17 @@ export function main(argv) {
     case "tidy": {
       const changes = tidy(ctx);
       if (changes.notes.length === 0) console.info("planning: tidy, nothing to do");
-      finish(changes, switches.has("dry-run"));
+      finish(changes, switches.has("dry-run"), true);
       return 0;
     }
     case "adopt": {
       const changes = adopt(ctx);
       if (changes.notes.length === 0) console.info("planning: every decision record has front matter");
-      finish(changes, switches.has("dry-run"));
+      finish(changes, switches.has("dry-run"), true);
       return 0;
     }
     case "log": {
-      finish(addLog(ctx, args.join(" ")), false);
+      finish(addLog(ctx, args.join(" ")), false, true);
       return 0;
     }
     case "adr": {
@@ -1810,10 +1878,10 @@ export function main(argv) {
       const limit = flags.limit === undefined ? undefined : Number(flags.limit);
       if (limit !== undefined && (!Number.isInteger(limit) || limit < 1)) throw new UsageError("--limit takes a whole number above 0");
       const hits = search(ctx, args, { limit, scope: flags.in });
-      if (hits.length === 0) console.info("planning: nothing found");
+      if (hits.length === 0) console.info(`planning: nothing found in ${flags.in ? `${ctx.name}/${flags.in}` : `${ctx.name}/ or AGENTS.md. It does not search the code`}`);
       for (const hit of hits) {
         const label = hit.label === "" ? "" : `  [${hit.label}]`;
-        console.info(printable(`${ctx.name}/${hit.rel}${label}  ${hit.title}`));
+        console.info(printable(`${fromRoot(ctx, hit.rel)}${label}  ${hit.title}`));
         for (const line of hit.lines) {
           const text = line.text.length > 160 ? `${line.text.slice(0, 159)}…` : line.text;
           console.info(printable(`  ${line.line}: ${text}`));

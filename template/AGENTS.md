@@ -45,6 +45,8 @@ hand, the one place a kind of thing lives, a folder whose name misleads. A few l
 ## Commands
 
 TODO(kickoff): the real commands, run from the repository root. Only ones you have seen work.
+Say what a command needs beyond a fresh clone (a container, a key, a device), and mark the
+ones you could not run. A long command goes in a code block under the table.
 
 | To                                     | Run                             |
 | -------------------------------------- | ------------------------------- |

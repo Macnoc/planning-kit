@@ -21,6 +21,11 @@ and running it twice changes nothing. `--dry-run` shows what would move.
 
 The archive is never read whole. `plan search` finds things in it.
 
+Before `tidy`, `log` or `adopt` writes, the tool compares the changed files with the ones on
+disk and stops if a line of text would be in neither place. This was added after the first
+trial of the kickoff, where `log` rebuilt a section of a hand-written archive and dropped its
+introduction.
+
 ## Consequences
 
 The tool edits Markdown that people also edit, so it is careful: it leaves code blocks

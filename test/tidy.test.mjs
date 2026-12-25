@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { adr, logLine, project, statusWith } from "./helpers.mjs";
+import { Changes, createContext, tidy } from "../template/planning/plan.mjs";
 
 test("tidy moves log entries past the newest eight into the archive of their month", (t) => {
   const entries = [
@@ -219,4 +220,46 @@ test("a log entry without a date is never rotated away", (t) => {
   const p = project(t, { "planning/STATUS.md": statusWith(entries) });
   p.run("tidy");
   assert.ok(p.read("planning/STATUS.md").includes("- undated note"));
+});
+
+test("an archive somebody wrote by hand keeps every line when the log rotates into it", (t) => {
+  const byHand = [
+    "# Log archive, 2026-12",
+    "",
+    "Older lines, newest first. Up to the 10th the log was written in long form.",
+    "",
+    "- 2026-12-09: An older entry,",
+    "  with a second line.",
+    "",
+    "- 2026-12-08: One more.",
+    "",
+  ].join("\n");
+  const entries = Array.from({ length: 10 }, (_, i) => logLine(`2026-12-${20 - i}`, `Entry ${i}.`));
+  const p = project(t, { "planning/STATUS.md": statusWith(entries), "planning/archive/2026-12.md": byHand });
+  const result = p.run("log", "One more entry.");
+  assert.equal(result.code, 0, result.err);
+  assert.equal(p.run("tidy").code, 0);
+  const archive = p.read("planning/archive/2026-12.md");
+  assert.ok(archive.startsWith(byHand.trimEnd()), archive);
+  assert.match(archive, /\n## Log\n\n- 2026-12-13: Entry 7\.\n- 2026-12-12: Entry 8\.\n- 2026-12-11: Entry 9\.\n$/);
+});
+
+test("text between entries in the archive's log stays where it is", (t) => {
+  const archive = "# Archive: 2026-12\n\n## Log\n\nA note about this month.\n\n- 2026-12-12: Later.\n\nBetween the two.\n\n- 2026-12-02: Earlier.\n\n## Owner, done\n\n- [x] A thing.\n";
+  const entries = [...Array.from({ length: 8 }, (_, i) => logLine(`2026-12-${24 - i}`)), logLine("2026-12-15", "New."), logLine("2026-12-05", "Old.")];
+  const p = project(t, { "planning/STATUS.md": statusWith(entries), "planning/archive/2026-12.md": archive });
+  assert.equal(p.run("tidy").code, 0);
+  assert.equal(
+    p.read("planning/archive/2026-12.md"),
+    archive.replace("- 2026-12-12: Later.", "- 2026-12-15: New.\n- 2026-12-12: Later.").replace("- 2026-12-02: Earlier.", "- 2026-12-05: Old.\n- 2026-12-02: Earlier."),
+  );
+});
+
+test("the guard sees a line that a change would lose, and lets moved text through", (t) => {
+  const p = project(t, { "planning/owner.md": "# Owner\n\nKeep me.\n\n## Now\n\n- [x] Done.\n" });
+  const ctx = createContext(p.dir, "2026-12-25");
+  assert.deepEqual(tidy(ctx).lost(), []);
+  const changes = new Changes(ctx);
+  changes.write("owner.md", { lines: ["# Owner", "", "## Now", "", "- [x] Done."], eol: "\n" });
+  assert.deepEqual(changes.lost(), ["Keep me."]);
 });

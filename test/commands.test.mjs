@@ -240,3 +240,21 @@ test("a new decision never takes the number of a record the tool could not read"
   p.write("planning/STATUS.md", `${p.read("planning/STATUS.md")}\nSee ADR 0007.\n`);
   assert.doesNotMatch(p.run("check").err, /ADR 0007 does not exist/);
 });
+
+test("search covers AGENTS.md too, and says where it looked", (t) => {
+  const p = project(t, { "AGENTS.md": "# Agents\n\nDecoding has two paths, see decode_fused.go.\n" });
+  assert.match(p.run("search", "fused").out, /^AGENTS\.md {2}Agents\n {2}3: Decoding has two paths/);
+  assert.match(p.run("search", "zebra").out, /nothing found in planning\/ or AGENTS\.md/);
+  assert.doesNotMatch(p.run("search", "fused", "--in", "decisions").out, /AGENTS\.md/);
+});
+
+test("adopt points out a record whose status says two things", (t) => {
+  const p = project(t, {
+    "planning/decisions/0001-dns.md": "# 0001: DNS and storage\n\n**Status:** Accepted for DNS, 2026-11-02 · Proposed for storage\n",
+    "planning/decisions/0002-plain.md": "# 0002: Plain\n\n**Status:** Accepted, 2026-11-02 · supersedes the old note\n",
+  });
+  const { out } = p.run("adopt");
+  assert.match(out, /have a look: decisions\/0001-dns\.md \(says accepted and proposed\)/);
+  assert.doesNotMatch(out, /0002-plain/);
+  assert.match(out, /fill in tags and paths/);
+});

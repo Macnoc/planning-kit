@@ -5,11 +5,6 @@
 listed under Labs on macnoc.com.
 **Decisions:** 0001 to 0009.
 
-## Build
-
-- [ ] CI is green on Linux, macOS and Windows, on Node 20, 22 and 24
-- [ ] The kickoff has been run by an agent on two real repositories of different kinds
-
 ## Release
 
 - [ ] The owner has reviewed the copy and answered Q1 to Q3

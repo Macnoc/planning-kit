@@ -117,4 +117,8 @@ test("slugify makes a file name from any title", () => {
   assert.equal(slugify("Använd Postgres för köer"), "anvand-postgres-for-koer");
   assert.equal(slugify("!!!"), "decision");
   assert.ok(slugify("x".repeat(200)).length <= 60);
+  assert.equal(
+    slugify("Pushing a v2 tag is the release, and CI drafts the GitHub release"),
+    "pushing-a-v2-tag-is-the-release-and-ci-drafts-the-github",
+  );
 });

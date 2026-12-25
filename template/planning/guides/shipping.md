@@ -7,8 +7,12 @@ firmware image, a migration, a job that runs against real data.
 
 - The verify command passes on the exact commit that ships, and the build can be reproduced
   from the repository and its lock file.
-- You know the way back before you start: the previous version, how to return to it and how
-  long that takes. A release with no way back is the owner's decision.
+- You know what you will do if it goes wrong, before you start. Where you can go back, that
+  is the previous version, how to return to it and how long it takes. Some releases can't be
+  taken back (a published package, an app people have installed, a device in the field).
+  There the way back is forward: how fast a fixed version can be out, how the bad one is
+  marked, and what can be switched off meanwhile.
+- A release with neither is the owner's decision.
 - Changes to data and interfaces stay compatible across the release. Expand first (add the
   new column, field or endpoint), move the data and the callers, and contract later (remove
   the old one) in a release of its own.
@@ -31,7 +35,7 @@ If the owner uses Macnoc, ask with an approval, so the answer can come from a ph
   Tests that passed before the release don't show that the release works.
 - Whatever should keep happening (a nightly job, a certificate renewal, a backup) gets
   something that notices when it stops.
-- When it goes wrong, go back first and look for the cause second.
+- When it goes wrong, go back first, or ship the fix, and look for the cause second.
 
 ## Migrations of real data
 

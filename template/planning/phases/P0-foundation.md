@@ -5,10 +5,6 @@
 release path has been walked once.
 **Decisions:** 0001.
 
-## Kickoff
-
-- [ ] Follow `planning/KICKOFF.md` to the end
-
 ## Build
 
 - [ ] One command sets the project up from a fresh clone
@@ -19,4 +15,4 @@ release path has been walked once.
 ## Release
 
 - [ ] The release path is in `AGENTS.md` → Commands and has been walked once
-- [ ] The way back is written down: how to return to the previous release
+- [ ] What to do when a release is bad is written down in `guides/shipping.md`

@@ -5,6 +5,8 @@ it doesn't replace them.
 
 - **The public surface is a promise.** Keep it small, version it by what changes for
   callers, deprecate before you remove, and keep a changelog a person can read.
+- **A published version can't be taken back.** Somebody has it the minute it is out. Know how
+  the registry marks a bad version, and ship the fix as a new one.
 - **Importing it does nothing.** No work at load time, no global state, no network, no
   output.
 - **Your dependencies become your users' dependencies.** Have few, declare ranges honestly,

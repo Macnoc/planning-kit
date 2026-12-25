@@ -13,7 +13,7 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSy
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { check, createContext, tidy, UsageError, VERSION } from "../template/planning/plan.mjs";
+import { Changes, check, createContext, rebuildIndexes, UsageError, VERSION } from "../template/planning/plan.mjs";
 
 const TEMPLATE = fileURLToPath(new URL("../template/", import.meta.url));
 const MANIFEST = "planning/.kit.json";
@@ -80,6 +80,22 @@ function templateFiles() {
   };
   walk("");
   return new Map([...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+}
+
+/** The kit's own first decision, whatever number it gets. */
+const KIT_DECISION = /^(\d{4})(-project-memory-lives-in-planning-on-a-budget\.md)$/;
+
+/**
+ * The number for the kit's own decision: 0001, or the next free one in a project that
+ * already has numbered records. null when the project has this record already.
+ * @param {string} root
+ */
+function kitDecisionNumber(root) {
+  const dir = path.join(root, "planning/decisions");
+  const names = existsSync(dir) ? readdirSync(dir) : [];
+  if (names.some((name) => KIT_DECISION.test(name))) return null;
+  const numbers = names.map((name) => Number(/^(\d{4})-.*\.md$/.exec(name)?.[1] ?? 0));
+  return String(Math.max(0, ...numbers) + 1).padStart(4, "0");
 }
 
 /** @param {string} rel @param {string} date */
@@ -198,13 +214,21 @@ export function init(root, options) {
     return written.push(rel);
   };
 
-  for (const rel of templateFiles().keys()) {
+  const number = kitDecisionNumber(root);
+  const hasIndex = present(path.join(root, "planning/decisions/INDEX.md"));
+
+  for (const source of templateFiles().keys()) {
+    const isDecision = source.startsWith("planning/decisions/0001-");
+    if (isDecision && number === null) continue;
+    const rel = isDecision && number !== null ? source.replace("/0001-", `/${number}-`) : source;
     const owned = !PROJECT_OWNED.some((pattern) => pattern.test(rel));
     if (!options.ci && rel.startsWith(".github/")) {
       manifest.files[rel] = null;
       continue;
     }
-    const text = templateText(rel, options.date);
+    // Three project-owned files name the kit's decision by its number.
+    const plain = templateText(source, options.date);
+    const text = owned || rel === "AGENTS.md" || number === null ? plain : plain.replace(/\b0001\b/g, number);
     const before = written.length;
     add(rel, text);
     const wrote = written.length > before;
@@ -213,6 +237,11 @@ export function init(root, options) {
       // The project's own instructions win. The kickoff merges the two.
       add("planning/AGENTS.template.md", text);
       notes.push("AGENTS.md was already here. The kit's version is in planning/AGENTS.template.md, and the kickoff merges them");
+    }
+    if (!wrote && rel === "planning/README.md") {
+      // The other files point to this one for the map and for where a fact goes.
+      add("planning/README.template.md", text);
+      notes.push("planning/README.md was already here. The kit's version is in planning/README.template.md, and the kickoff merges them");
     }
     if (!wrote && rel === "CLAUDE.md") {
       notes.push("CLAUDE.md was already here. The kickoff moves what it says into AGENTS.md and leaves the line @AGENTS.md");
@@ -225,8 +254,13 @@ export function init(root, options) {
 
   if (!options.dryRun) {
     writeInside(root, MANIFEST, manifestText(manifest));
-    // Builds decisions/INDEX.md, so the first check passes.
-    tidy(createContext(path.join(root, "planning"), options.date)).apply();
+    // An index to start from, so the first check of a new folder passes. Nothing else is
+    // tidied here: what is already in the project is the project's to move.
+    if (!hasIndex) {
+      const changes = new Changes(createContext(path.join(root, "planning"), options.date));
+      rebuildIndexes(changes.ctx, changes);
+      changes.apply();
+    }
   }
   return { written, kept, notes };
 }

@@ -1,5 +1,5 @@
 {
-  "$comment": "Budgets are lines. Raise one on purpose and say why here. Defaults and every key: planning/README.md and the top of plan.mjs.",
+  "$comment": "Budgets are lines. Raise one on purpose and say why here. Every key: planning/README.md, under The tool.",
   "budgets": {
     "../AGENTS.md": 150,
     "STATUS.md": 60,

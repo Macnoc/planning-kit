@@ -32,15 +32,27 @@ already says: a line such as `**Status:** Accepted · 2026-03-02` or `Status: Su
 ADR 0007`, or a `## Status` heading. The text of the record is not changed. Where it had to
 guess the status or the date, it lists the file so that you can look.
 
-After that, add `paths` to the decisions that govern particular code. That is what makes
+It also lists records whose status says two things, such as "Accepted for DNS, proposed for
+storage". Then add `paths` to the decisions that govern particular code. That is what makes
 `plan context <path>` useful.
 
 ## You already have a planning folder or notes
 
-Files that share a name with the kit's (`planning/STATUS.md`, for example) are kept. Run
+Files that share a name with the kit's (`planning/STATUS.md`, for example) are kept, and the
+kit's own decision record takes the next free number. Nothing you have is moved by the
+installer. Run
 `node planning/plan.mjs check` to see how far they are from the shape the tool expects, then
 let the kickoff move each fact to its one home. `tidy --dry-run` shows what would be swept
 into the archive: in a folder with a long history, that is often hundreds of finished tasks.
+
+## Your linter and your verify command
+
+`planning/plan.mjs` is a file of the kit, written in its own style. A linter or formatter that
+covers every file will report it. Exclude that one file in the linter's configuration instead
+of reformatting it, because `planning-kit upgrade` replaces only files that are unchanged.
+
+If the project already had a script that checks its planning, let `plan.mjs check` replace it.
+Two checks with different rules will contradict each other.
 
 ## A monorepo
 

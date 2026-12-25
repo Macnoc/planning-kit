@@ -93,10 +93,10 @@ show the shape of the growth and not what yours will measure.
 
 | Sessions | Decisions | Read every session | Whole folder    | Share read |
 | -------: | --------: | -----------------: | --------------: | ---------: |
-|        0 |         1 |      ~1,600 tokens |  ~11,700 tokens |      13.6% |
-|       50 |        17 |      ~1,750 tokens |  ~16,500 tokens |      10.6% |
-|      250 |        84 |      ~1,750 tokens |  ~35,800 tokens |       4.9% |
-|    1,000 |       334 |      ~1,750 tokens | ~117,700 tokens |       1.5% |
+|        0 |         1 |      ~1,650 tokens |  ~12,200 tokens |      13.4% |
+|       50 |        17 |      ~1,800 tokens |  ~17,000 tokens |      10.6% |
+|      250 |        84 |      ~1,800 tokens |  ~36,400 tokens |       4.9% |
+|    1,000 |       334 |      ~1,800 tokens | ~118,200 tokens |       1.5% |
 
 Reading less is not the goal in itself. An agent follows short instructions more closely than
 long ones, and a status file that holds only what is true now can't contradict itself.

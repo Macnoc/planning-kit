@@ -58,6 +58,7 @@ The owner is Macnoc's founder, who maintains this repository.
 | Show how a project's memory grows      | `npm run bench`                 |
 | Check the planning folder              | `node planning/plan.mjs check`  |
 | Validate the plugin                    | `claude plugin validate .`      |
+| Publish a version (ask first)          | The steps in ADR 0010           |
 
 ## Rules that always apply
 

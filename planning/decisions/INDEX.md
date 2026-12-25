@@ -14,3 +14,4 @@ or let `node planning/plan.mjs search <terms>` and `node planning/plan.mjs conte
 - [0007](0007-macnoc-is-an-optional-guide.md) Macnoc is an optional guide, and the tool knows nothing about it · templates
 - [0008](0008-the-installer-never-overwrites.md) The installer never overwrites, and upgrades only what was left alone · installer
 - [0009](0009-mit-licence-no-telemetry-no-network.md) MIT licence, no telemetry, no network · process
+- [0010](0010-the-npm-package-is-planning-kit-and-the-owner-confirms-every.md) The npm package is planning-kit, and the owner confirms every release · process, installer

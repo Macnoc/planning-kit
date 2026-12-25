@@ -9,14 +9,12 @@ Things only the owner can do, in one place. Decisions that wait on an answer are
       Macnoc right, and does the tone sound like Macnoc?
 - [ ] Spot-check the table in `docs/agents.md` for the tools you use. Rows marked "Summary"
       could not be read at the source.
-- [ ] Answer Q1 to Q3 in `questions.md`.
+- [ ] Answer Q1 and Q3 in `questions.md`.
 
 ## Before the launch
 
 - [ ] On GitHub: turn on private vulnerability reporting (`SECURITY.md` points to it), add
       topics (`agents-md`, `claude-code`, `cursor`, `coding-agents`, `adr`), protect `main`.
-- [ ] Publish to npm with two-factor authentication on the account: `npm publish`. The name
-      `planning-kit` was free on 2026-12-25. Publishing is what reserves it.
 - [ ] Add a square PNG of the Macnoc mark, 512 pixels or larger, as
       `.claude-plugin/icon.png`. The plugin directory takes the icon once, at first submission.
 - [ ] Add the kit to the Labs page on macnoc.com.

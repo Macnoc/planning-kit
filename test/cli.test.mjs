@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { cpSync, mkdirSync } from "node:fs";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { main, parseArgs, UsageError, VERSION } from "../template/planning/plan.mjs";
 import { project, runTool, TOOL } from "./helpers.mjs";
@@ -52,4 +53,10 @@ test("main can be called as a function and returns the exit code", (t) => {
     console.info = original;
   }
   assert.match(printed.join("\n"), /within budget/);
+});
+
+test("the version is the same in the tool, the package and the plugin", () => {
+  const version = (/** @type {string} */ rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url), "utf8")).version;
+  const tool = runTool(["--version"]).out.trim();
+  assert.deepEqual([version("../package.json"), version("../.claude-plugin/plugin.json")], [tool, tool]);
 });

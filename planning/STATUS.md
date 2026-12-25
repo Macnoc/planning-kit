@@ -16,6 +16,8 @@
 
 ## Not live yet
 
+- Version 0.1.1 is on `main` and not on npm: two fixes, listed in `CHANGELOG.md`. The owner
+  confirms the release (ADR 0010).
 - The kickoff text was rewritten after those two trials. The new text has not been run by an
   agent yet.
 - The plugin passes `claude plugin validate .`. It has not been installed from a marketplace.
@@ -37,6 +39,8 @@
 
 ## Log
 
+- 2026-12-25: Tried on Macnoc's own repository. Fixed: --dry-run for log, adr and ask, and question
+  ids from older lists (0.1.1, not on npm).
 - 2026-12-25: Published 0.1.0 to npm as planning-kit (ADR 0010).
 - 2026-12-25: Kickoff tried on two projects. Fixed: init moved existing tasks, log could drop
   hand-written text, kickoff order (ADR 0004, ADR 0008).

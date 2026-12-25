@@ -31,7 +31,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 /** Column where `log` and `ask` wrap what they write. */
 const WIDTH = 100;
@@ -1483,7 +1483,8 @@ export function addQuestion(ctx, question, options) {
   let highest = 0;
   for (const rel of listMarkdown(ctx).filter((file) => file === "questions.md" || file.startsWith("archive/"))) {
     const text = readDoc(resolveRel(ctx, rel))?.lines.join("\n") ?? "";
-    for (const id of text.matchAll(/\*\*Q(\d+)\*\*/g)) highest = Math.max(highest, Number(id[1]));
+    // A list kept by hand may have the title inside the bold: "**Q30 Which region**".
+    for (const id of text.matchAll(/\*\*Q(\d+)\b/g)) highest = Math.max(highest, Number(id[1]));
   }
   const id = `Q${highest + 1}`;
   const changes = new Changes(ctx);
@@ -1853,7 +1854,7 @@ export function main(argv) {
       return 0;
     }
     case "log": {
-      finish(addLog(ctx, args.join(" ")), false, true);
+      finish(addLog(ctx, args.join(" ")), switches.has("dry-run"), true);
       return 0;
     }
     case "adr": {
@@ -1867,11 +1868,11 @@ export function main(argv) {
         supersedes,
         proposed: switches.has("proposed"),
       });
-      finish(changes, false);
+      finish(changes, switches.has("dry-run"));
       return 0;
     }
     case "ask": {
-      finish(addQuestion(ctx, args.join(" "), { rec: flags.rec, blocks: flags.blocks }).changes, false);
+      finish(addQuestion(ctx, args.join(" "), { rec: flags.rec, blocks: flags.blocks }).changes, switches.has("dry-run"));
       return 0;
     }
     case "search": {

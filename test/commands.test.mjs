@@ -258,3 +258,19 @@ test("adopt points out a record whose status says two things", (t) => {
   assert.doesNotMatch(out, /0002-plain/);
   assert.match(out, /fill in tags and paths/);
 });
+
+test("log, adr and ask write nothing with --dry-run", (t) => {
+  const p = project(t);
+  const before = p.read("planning/STATUS.md");
+  assert.match(p.run("log", "Something changed.", "--dry-run").out, /would: /);
+  assert.match(p.run("adr", "Use Postgres", "--dry-run").out, /would: /);
+  assert.match(p.run("ask", "Which region?", "--rec", "Frankfurt", "--dry-run").out, /would: /);
+  assert.equal(p.read("planning/STATUS.md"), before);
+  assert.equal(p.exists("planning/decisions"), false);
+  assert.equal(p.exists("planning/questions.md"), false);
+});
+
+test("ask counts an old question that has its title inside the bold", (t) => {
+  const p = project(t, { "planning/archive/questions-answered.md": "# Answered\n\n- **Q30 DPA notice** no notice\n" });
+  assert.match(p.run("ask", "Which region?", "--rec", "Frankfurt").out, /Q31 added/);
+});

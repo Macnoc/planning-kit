@@ -1,0 +1,9 @@
+{
+  "$comment": "The kit's own planning folder. Defaults apply where nothing is said. Keys: template/planning/README.md and the top of template/planning/plan.mjs.",
+  "tags": ["process", "tool", "templates", "installer", "agents"],
+  "context": {
+    "template/planning/plan.mjs": ["decisions/0002-the-tool-is-one-file-without-dependencies.md"],
+    "template/planning/guides/**": ["decisions/0006-guides-are-stack-neutral-and-profiles-carry-what-differs.md"],
+    "cli/**": ["decisions/0008-the-installer-never-overwrites.md"]
+  }
+}

@@ -1,0 +1,24 @@
+# Holds the planning folder to its budgets on every change: sizes, the log's shape, the
+# decision index, links and anything shaped like a secret. Rules: planning/README.md.
+#
+# GitHub's runners come with Node, so there is nothing to install. On another CI the whole
+# job is the one command at the bottom, in any image that has Node 20 or newer.
+name: planning
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node planning/plan.mjs check

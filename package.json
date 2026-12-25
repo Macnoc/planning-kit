@@ -1,0 +1,26 @@
+{
+  "name": "planning-kit",
+  "version": "0.1.0",
+  "description": "Project memory for coding agents that stays small: AGENTS.md, a planning folder with budgets, and a check that holds them.",
+  "keywords": ["agents", "agents-md", "claude-code", "cursor", "copilot", "codex", "planning", "adr", "project-memory", "starter-kit"],
+  "license": "MIT",
+  "author": "Macnoc (https://macnoc.com)",
+  "homepage": "https://github.com/macnoc/planning-kit#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/macnoc/planning-kit.git" },
+  "bugs": { "url": "https://github.com/macnoc/planning-kit/issues" },
+  "type": "module",
+  "bin": { "planning-kit": "cli/planning-kit.mjs" },
+  "files": ["cli", "template"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc -p tsconfig.json",
+    "plan": "node planning/plan.mjs",
+    "bench": "node scripts/bench.mjs",
+    "verify": "npm run typecheck && npm test && node planning/plan.mjs check"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3"
+  }
+}

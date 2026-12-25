@@ -1,0 +1,11 @@
+# Record: P0-first-release
+
+Finished tasks, moved here from `phases/P0-first-release.md` by `plan tidy`. Cold storage: search it.
+
+## Build
+
+- [x] The tool: check, tidy, log, adr, ask, adopt, search, context, stats
+- [x] The installer: init and upgrade, with a manifest of kit-owned files
+- [x] Templates: AGENTS.md, the planning folder, five guides, nine profiles, the kickoff
+- [x] The Claude Code plugin with the setup and wrap-up skills
+- [x] README, docs, CONTRIBUTING, SECURITY, CHANGELOG

@@ -1,0 +1,15 @@
+{
+  "name": "macnoc",
+  "description": "Free tools from Macnoc for people who build software with coding agents.",
+  "owner": {
+    "name": "Macnoc",
+    "url": "https://macnoc.com"
+  },
+  "plugins": [
+    {
+      "name": "planning-kit",
+      "source": "./",
+      "description": "Project memory that stays small: AGENTS.md, a planning folder with budgets, and a check that holds them."
+    }
+  ]
+}

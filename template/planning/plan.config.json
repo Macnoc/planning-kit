@@ -1,0 +1,15 @@
+{
+  "$comment": "Budgets are lines. Raise one on purpose and say why here. Defaults and every key: planning/README.md and the top of plan.mjs.",
+  "budgets": {
+    "../AGENTS.md": 150,
+    "STATUS.md": 60,
+    "ROADMAP.md": 60,
+    "owner.md": 80,
+    "questions.md": 60,
+    "phases/*.md": 80,
+    "specs/*.md": 150,
+    "decisions/*.md": 80
+  },
+  "hotTokens": 4000,
+  "tags": []
+}

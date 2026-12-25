@@ -1,0 +1,10 @@
+{
+  "name": "planning-kit",
+  "version": "0.1.0",
+  "description": "Project memory that stays small: AGENTS.md, a planning folder with budgets, and a check that holds them.",
+  "author": { "name": "Macnoc", "url": "https://macnoc.com" },
+  "homepage": "https://github.com/macnoc/planning-kit",
+  "repository": "https://github.com/macnoc/planning-kit",
+  "license": "MIT",
+  "keywords": ["planning", "agents-md", "project-memory", "adr"]
+}

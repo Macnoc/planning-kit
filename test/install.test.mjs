@@ -177,6 +177,8 @@ test("upgrade replaces what you left alone, keeps what you changed, and respects
   assert.equal(r.read("AGENTS.md"), "# Ours now\n");
   assert.equal(r.read("planning/STATUS.md"), status);
   assert.notEqual(r.manifest().version, "0.0.9");
+  // The older manifest had bare hashes. Those trip secret scanners, so they are written marked.
+  for (const hash of Object.values(r.manifest().files)) if (hash !== null) assert.match(hash, /^sha256:[0-9a-f]{64}$/);
 
   // A second run has nothing left to do, and doesn't offer the same text again.
   rmSync(path.join(r.root, "planning/guides/review.md.new"));

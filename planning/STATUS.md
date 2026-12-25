@@ -16,7 +16,7 @@
 
 ## Not live yet
 
-- Version 0.1.1 is on `main` and not on npm: three fixes, listed in `CHANGELOG.md`. The owner
+- Version 0.1.1 is on `main` and not on npm: four fixes, listed in `CHANGELOG.md`. The owner
   confirms the release (ADR 0010).
 - The kickoff text was rewritten after those two trials. The new text has not been run by an
   agent yet.

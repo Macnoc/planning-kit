@@ -144,6 +144,12 @@ function writeInside(root, rel, text, mode = "new") {
  *   the project had its own or chose to leave it out.
  */
 
+/**
+ * Stands before each hash in the file. Secret scanners take a bare hash beside a name with
+ * "api" or "auth" in it (`backend-api.md`) for a leaked key, and fail the project's CI.
+ */
+const HASH_PREFIX = "sha256:";
+
 /** @param {string} root @returns {Manifest | null} */
 function readManifest(root) {
   const file = path.join(root, MANIFEST);
@@ -166,14 +172,19 @@ function readManifest(root) {
     // The manifest is a file in the repository, so its paths are checked like any input.
     const unsafe = path.posix.normalize(rel) !== rel || rel.startsWith("../") || path.isAbsolute(rel);
     if ((typeof hash !== "string" && hash !== null) || unsafe) throw new UsageError(`${MANIFEST}: "${rel}" is not a file of the kit`);
-    hashes[rel] = hash;
+    // 0.1.0 wrote the bare hash.
+    hashes[rel] = hash === null ? null : hash.replace(HASH_PREFIX, "");
   }
   return { kit: "planning-kit", version, files: hashes };
 }
 
 /** @param {Manifest} manifest */
 function manifestText(manifest) {
-  const files = Object.fromEntries(Object.entries(manifest.files).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+  const files = Object.fromEntries(
+    Object.entries(manifest.files)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+      .map(([rel, hash]) => [rel, hash === null ? null : `${HASH_PREFIX}${hash}`]),
+  );
   return `${JSON.stringify({ kit: manifest.kit, version: manifest.version, files }, null, 2)}\n`;
 }
 

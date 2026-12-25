@@ -10,6 +10,8 @@ makes `upgrade` or an existing planning folder behave differently is a new major
   twice.
 - `upgrade` puts a `.new` file beside a file you changed only when the kit's own text has
   changed since the last time.
+- The hashes in `planning/.kit.json` start with `sha256:`. gitleaks took one of them for a
+  leaked key and failed the build. `upgrade` rewrites the file.
 
 ## 0.1.0, 2026-12-25
 

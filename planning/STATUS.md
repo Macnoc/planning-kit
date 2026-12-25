@@ -4,9 +4,9 @@
 
 ## Now
 
-- Version 0.1.0 is on npm as `planning-kit`, from commit `0a2abe0`: the tool, the installer (`init`,
+- Version 0.1.1 is on npm as `planning-kit`, from commit `2b8b3c8`: the tool, the installer (`init`,
   `upgrade`), five guides, nine profiles, the kickoff, a Claude Code plugin with two skills.
-- CI is green on Linux, macOS and Windows with Node 20, 22 and 24. The installed tool was also
+- CI is green on Linux and Windows with Node 20, 22 and 24 (macOS: see below). The installed tool was also
   run under Bun.
 - The kickoff has been run to the end by an agent on scratch copies of two projects: a Go
   library, and a web monorepo that had its own planning folder. Both ended with a green check.
@@ -16,8 +16,8 @@
 
 ## Not live yet
 
-- Version 0.1.1 is on `main` and not on npm: four fixes, listed in `CHANGELOG.md`. The owner
-  confirms the release (ADR 0010).
+- 0.1.0 and 0.1.1 have not been tested on macOS: GitHub had no machine for those CI jobs. The
+  version before them was green there.
 - The kickoff text was rewritten after those two trials. The new text has not been run by an
   agent yet.
 - The plugin passes `claude plugin validate .`. It has not been installed from a marketplace.
@@ -39,6 +39,7 @@
 
 ## Log
 
+- 2026-12-25: Published 0.1.1 to npm: four fixes from the first conversion of a real project.
 - 2026-12-25: Tried on Macnoc's own repository. Fixed: --dry-run for log, adr and ask, and question
   ids from older lists (0.1.1, not on npm).
 - 2026-12-25: Published 0.1.0 to npm as planning-kit (ADR 0010).

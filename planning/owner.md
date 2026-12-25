@@ -13,8 +13,8 @@ Things only the owner can do, in one place. Decisions that wait on an answer are
 
 ## Before the launch
 
-- [ ] Tag the release: on GitHub under Releases, create `v0.1.0` with commit `0a2abe0` as the
-      target. The agent's cloud session may not push tags.
+- [ ] Tag the releases: on GitHub under Releases, create `v0.1.0` with commit `0a2abe0` as the
+      target, and `v0.1.1` with `2b8b3c8`. The agent's cloud session may not push tags.
 - [ ] On GitHub: turn on private vulnerability reporting (`SECURITY.md` points to it), add
       topics (`agents-md`, `claude-code`, `cursor`, `coding-agents`, `adr`), protect `main`.
 - [ ] Add a square PNG of the Macnoc mark, 512 pixels or larger, as

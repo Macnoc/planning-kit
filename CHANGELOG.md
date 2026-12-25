@@ -3,7 +3,7 @@
 What changed for people who use the kit. Versions follow semantic versioning: a change that
 makes `upgrade` or an existing planning folder behave differently is a new major version.
 
-## 0.1.1, not released yet
+## 0.1.1, 2026-12-25
 
 - `--dry-run` works for `log`, `adr` and `ask`. They wrote anyway.
 - `ask` counts questions written as `**Q30 A title**`, so an id from an older list is not used

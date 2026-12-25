@@ -203,12 +203,16 @@ export function wrap(text, width, indent) {
 }
 
 /**
- * Turns a glob into a pattern for forward-slash paths. Supports `**`, `*` and `?`, and a
- * trailing slash that means everything below.
+ * Turns a glob into a pattern for forward-slash paths. Supports `**`, `*`, `?`, a choice
+ * like `{a,b}` (not one inside another), and a trailing slash that means everything below.
  * @param {string} glob
  */
 export function globToRegExp(glob) {
-  const normalised = glob.endsWith("/") ? `${glob}**` : glob;
+  return new RegExp(`^${globSource(glob.endsWith("/") ? `${glob}**` : glob)}$`);
+}
+
+/** @param {string} normalised @returns {string} */
+function globSource(normalised) {
   let source = "";
   for (let i = 0; i < normalised.length; i++) {
     const char = normalised.charAt(i);
@@ -221,14 +225,23 @@ export function globToRegExp(glob) {
         } else source += ".*";
       } else source += "[^/]*";
     } else if (char === "?") source += "[^/]";
-    else source += char.replace(/[.+^${}()|[\]\\]/g, "\\$&");
+    else if (char === "{") {
+      const choice = BRACES.exec(normalised.slice(i));
+      if (choice) {
+        source += `(?:${(choice[1] ?? "").split(",").map(globSource).join("|")})`;
+        i += choice[0].length - 1;
+      } else source += "\\{";
+    } else source += char.replace(/[.+^${}()|[\]\\]/g, "\\$&");
   }
-  return new RegExp(`^${source}$`);
+  return source;
 }
+
+/** A choice at the start of the text. Braces without a comma are part of a name. */
+const BRACES = /^\{([^{}]*,[^{}]*)\}/;
 
 /** @param {string} glob */
 function hasWildcard(glob) {
-  return /[*?]/.test(glob) || glob.endsWith("/");
+  return /[*?]|\{[^{}]*,[^{}]*\}/.test(glob) || glob.endsWith("/");
 }
 
 /** Strips what a terminal would act on, so text from a file can't move the cursor. */
@@ -1791,9 +1804,9 @@ export function parseArgs(argv) {
   return { positional, flags, switches };
 }
 
-/** @param {string | undefined} value */
+/** Splits at commas, but not inside braces: `src/{a,b}.ts` is one path. @param {string | undefined} value */
 function commaList(value) {
-  return (value ?? "").split(",").map((entry) => entry.trim()).filter(Boolean);
+  return (value ?? "").split(/,(?![^{}]*\})/).map((entry) => entry.trim()).filter(Boolean);
 }
 
 /**

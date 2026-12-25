@@ -166,6 +166,17 @@ test("context names the decisions and specs that govern a file", (t) => {
   );
 });
 
+test("a choice in braces works in the config, in front matter and in --paths", (t) => {
+  const p = project(t, {
+    "planning/plan.config.json": JSON.stringify({ context: { "src/{lib,main}.rs": ["guides/rust.md"] } }),
+    "planning/decisions/0001-x.md": adr("0001", "Stable flags", { paths: '["src/{main,flags}.rs"]' }),
+  });
+  assert.match(p.run("context", "src/main.rs").out, /0001-x\.md[\s\S]*guides\/rust\.md/);
+  p.run("adr", "No unsafe code", "--paths", "src/{lib,ffi}.rs,build.rs");
+  assert.match(p.read("planning/decisions/0002-no-unsafe-code.md"), /^paths: \["src\/\{lib,ffi\}\.rs", "build\.rs"\]$/m);
+  assert.match(p.run("context", "src/ffi.rs").out, /0002-no-unsafe-code/);
+});
+
 test("context reads paths from stdin, takes absolute paths and ignores what is outside", (t) => {
   const p = governed(t);
   const piped = runTool(["--dir", p.dir, "context", "-"], "web/index.html\n./src/api/users.ts\n");

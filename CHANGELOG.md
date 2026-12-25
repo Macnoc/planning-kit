@@ -5,6 +5,9 @@ makes `upgrade` or an existing planning folder behave differently is a new major
 
 ## Unreleased
 
+- `init --dry-run` names every file it would write.
+- Paths in `plan.config.json`, in front matter and in `--paths` take a choice: `src/{lib,main}.rs`.
+  It matched nothing before, without a word.
 - `LICENSE` names the copyright holder by registered business name. The licence is still MIT.
 
 ## 0.1.1, 2026-12-25

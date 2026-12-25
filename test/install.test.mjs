@@ -119,8 +119,18 @@ test("init refuses a second run, an unknown tool and a directory that isn't ther
 
 test("--dry-run writes nothing, --no-ci leaves the workflow out, --agents adds pointers", (t) => {
   const dry = repo(t);
-  assert.match(dry.kit("init", "--dry-run").out, /files would be written/);
+  const plan = dry.kit("init", "--dry-run").out;
+  assert.match(plan, /files would be written/);
   assert.deepEqual(readdirSync(dry.root), []);
+
+  // It names every file, and an install then writes exactly those.
+  const named = [...plan.matchAll(/^planning-kit: would write (.+)$/gm)].map((match) => match[1]);
+  const done = repo(t);
+  done.kit("init");
+  const all = readdirSync(done.root, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.relative(done.root, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"));
+  assert.deepEqual(named.sort(), all.sort());
 
   const r = repo(t);
   r.kit("init", "--no-ci", "--agents", "aider,gemini");

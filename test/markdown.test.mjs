@@ -98,7 +98,7 @@ test("wrap breaks on words and indents what follows the first line", () => {
   assert.deepEqual(wrap("a verylongwordthatcannotbreak b", 10, ""), ["a", "verylongwordthatcannotbreak", "b"]);
 });
 
-test("globToRegExp handles *, **, ? and a trailing slash", () => {
+test("globToRegExp handles *, **, ?, {a,b} and a trailing slash", () => {
   /** @param {string} glob @param {string} file */
   const match = (glob, file) => globToRegExp(glob).test(file);
   assert.ok(match("src/**", "src/a/b.ts"));
@@ -110,6 +110,11 @@ test("globToRegExp handles *, **, ? and a trailing slash", () => {
   assert.ok(!match("src/*", "src/a/b.ts"), "* stays inside one folder");
   assert.ok(!match("src/**", "lib/src/a.ts"));
   assert.ok(!match("a.b", "aXb"), "a dot is a dot");
+  assert.ok(match("src/{lib,main}.rs", "src/lib.rs"));
+  assert.ok(match("src/{lib,main}.rs", "src/main.rs"));
+  assert.ok(match("{src/**,tests/*}.rs", "src/a/b.rs"));
+  assert.ok(!match("src/{lib,main}.rs", "src/{lib,main}.rs"));
+  assert.ok(match("{{name}}/x.md", "{{name}}/x.md"), "braces without a comma are a name");
 });
 
 test("slugify makes a file name from any title", () => {

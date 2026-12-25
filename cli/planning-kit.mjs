@@ -263,6 +263,8 @@ export function init(root, options) {
     if (pointer) add(pointer.file, pointer.text);
   }
 
+  written.push(MANIFEST);
+  if (!hasIndex) written.push("planning/decisions/INDEX.md");
   if (!options.dryRun) {
     writeInside(root, MANIFEST, manifestText(manifest));
     // An index to start from, so the first check of a new folder passes. Nothing else is
@@ -377,6 +379,8 @@ export function main(argv) {
   if (command === "init") {
     const { written, kept, notes } = init(root, options);
     console.info(`planning-kit: ${written.length} files ${would}written to ${root}`);
+    // The names are for deciding. After an install, `git status` shows them.
+    if (options.dryRun) for (const rel of written) console.info(`planning-kit: would write ${rel}`);
     for (const rel of kept) console.info(`planning-kit: kept your ${rel}`);
     for (const note of notes) console.info(`planning-kit: ${note}`);
     if (options.dryRun) return 0;

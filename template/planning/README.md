@@ -82,7 +82,7 @@ uses no network and starts no process. `node planning/plan.mjs help` lists the c
 | `log`             | `keep` entries in `STATUS.md`, `maxLines` for each                         |
 | `tags`            | The only tags decisions may carry. Empty allows any                        |
 | `indexShardAbove` | Above this many decisions in force, the index is split by tag              |
-| `context`         | Files of the project, as globs from the repository root, and the documents that govern them, as paths from this folder: `"src/api/**": ["guides/profiles/backend-api.md"]` |
+| `context`         | Files of the project, as globs from the repository root (`**`, `*`, `?`, `{a,b}`), and the documents that govern them, as paths from this folder: `"src/api/**": ["guides/profiles/backend-api.md"]` |
 
 `.kit.json` lists the kit's own files so that `planning-kit upgrade` knows which ones you
 changed. It is not edited by hand, also not when you delete one of them.

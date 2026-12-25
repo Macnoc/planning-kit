@@ -4,7 +4,7 @@
 
 ## Now
 
-- Version 0.1.0 is on npm as `planning-kit`, from the commit tagged `v0.1.0`: the tool, the installer (`init`,
+- Version 0.1.0 is on npm as `planning-kit`, from commit `0a2abe0`: the tool, the installer (`init`,
   `upgrade`), five guides, nine profiles, the kickoff, a Claude Code plugin with two skills.
 - CI is green on Linux, macOS and Windows with Node 20, 22 and 24. The installed tool was also
   run under Bun.

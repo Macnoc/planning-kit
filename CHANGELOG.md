@@ -3,7 +3,7 @@
 What changed for people who use the kit. Versions follow semantic versioning: a change that
 makes `upgrade` or an existing planning folder behave differently is a new major version.
 
-## 0.1.0, not released yet
+## 0.1.0, 2026-12-25
 
 The first version.
 

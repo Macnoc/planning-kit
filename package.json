@@ -17,6 +17,7 @@
     "typecheck": "tsc -p tsconfig.json",
     "plan": "node planning/plan.mjs",
     "bench": "node scripts/bench.mjs",
+    "prepublishOnly": "npm run verify",
     "verify": "npm run typecheck && npm test && node planning/plan.mjs check"
   },
   "devDependencies": {

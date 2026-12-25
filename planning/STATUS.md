@@ -7,7 +7,7 @@
 - Version 0.1.2 is on npm as `planning-kit`, from commit `e75870d`: the tool, the installer (`init`,
   `upgrade`), five guides, nine profiles, the kickoff, a Claude Code plugin with two skills.
 - CI has passed on Linux, macOS and Windows with Node 20, 22 and 24. The installed tool was also run
-  under Bun. Releases `v0.1.0` and `v0.1.1` are on GitHub.
+  under Bun. Releases `v0.1.0` to `v0.1.2` are on GitHub.
 - The kickoff has been run to the end by an agent on scratch copies of three projects: a Go
   library, a web monorepo that had its own planning folder, and a Rust command-line tool (the
   current text). All ended with a green check. What they stumbled on is fixed.

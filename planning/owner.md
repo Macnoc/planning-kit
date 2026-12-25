@@ -10,7 +10,6 @@ Things only the owner can do, in one place. Decisions that wait on an answer are
 
 ## Before the launch
 
-- [ ] On GitHub: create the release `v0.1.2` with commit `e75870d`.
 - [ ] On GitHub: protect `main` against force pushes and deletion.
 - [ ] Add a square PNG of the Macnoc mark, 512 pixels or larger, as
       `.claude-plugin/icon.png`. The plugin directory takes the icon once, at first submission.

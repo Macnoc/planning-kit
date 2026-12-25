@@ -13,6 +13,5 @@ listed under Labs on macnoc.com.
 ## Release
 
 - [ ] The owner has reviewed the copy and answered Q1 to Q3
-- [ ] `npx github:macnoc/planning-kit init` works from the public repository
 - [ ] 0.1.0 is published to npm, and `npx planning-kit init` works in an empty folder
 - [ ] The kit is listed under Labs on macnoc.com

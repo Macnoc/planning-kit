@@ -9,3 +9,7 @@ Finished tasks, moved here from `phases/P0-first-release.md` by `plan tidy`. Col
 - [x] Templates: AGENTS.md, the planning folder, five guides, nine profiles, the kickoff
 - [x] The Claude Code plugin with the setup and wrap-up skills
 - [x] README, docs, CONTRIBUTING, SECURITY, CHANGELOG
+
+## Release
+
+- [x] `npx github:macnoc/planning-kit init` works from the public repository

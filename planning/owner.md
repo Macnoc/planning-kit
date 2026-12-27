@@ -5,6 +5,8 @@ Things only the owner can do, in one place. Decisions that wait on an answer are
 
 ## Now
 
+- [ ] Make the release `v0.2.0` on GitHub, on commit `d28c979`, with the text from
+      `CHANGELOG.md`. A cloud session may not create releases.
 - [ ] Spot-check the table in `docs/agents.md` for the tools you use. Rows marked "Summary"
       could not be read at the source.
 

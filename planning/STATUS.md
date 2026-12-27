@@ -4,7 +4,7 @@
 
 ## Now
 
-- Version 0.1.2 is on npm as `planning-kit`, from commit `e75870d`: the tool, the installer (`init`,
+- Version 0.2.0 is on npm as `planning-kit`, from commit `d28c979`: the tool, the installer (`init`,
   `upgrade`), five guides, nine profiles, the kickoff, a Claude Code plugin with two skills.
 - CI has passed on Linux, macOS and Windows with Node 20, 22 and 24. The installed tool was also run
   under Bun. Releases `v0.1.0` to `v0.1.2` are on GitHub.
@@ -13,20 +13,18 @@
   current text). All ended with a green check. What they stumbled on is fixed.
 - The plugin installs from GitHub in an empty Claude Code, and both skills work there.
 - `npx planning-kit init` and `npx github:Macnoc/planning-kit init` both work: each was run in
-  an empty folder on 2026-12-25. The repository is public at `github.com/Macnoc/planning-kit`.
+  an empty folder with 0.2.0 on 2026-12-27. The repository is public at `github.com/Macnoc/planning-kit`.
 
 ## Not live yet
 
 - Nobody outside Macnoc has used the kit.
-- 0.2.0, with `dated.md`, `plan due` and the rule "What ends gets a date" (ADR 0011): on `main`
-  since 2026-12-27, so the plugin and `npx github:` have it. npm still serves 0.1.2.
+- The release `v0.2.0` on GitHub, with its tag on `d28c979`: the owner makes it (`owner.md`).
 
 ## Next
 
-1. Publish 0.2.0 to npm and tag it (ADR 0010). Macnoc's `\done` takes the command the guide shows
-   since 2026-12-27.
-2. Upgrade Macnoc's own planning folder to it, and add the rule to its `AGENTS.md` by hand.
-3. The owner tells people about the kit. The list is in `owner.md`.
+1. Upgrade Macnoc's own planning folder to 0.2.0, and add the rule "What ends gets a date" to its
+   `AGENTS.md` by hand (ADR 0011).
+2. The owner tells people about the kit. The list is in `owner.md`.
 
 ## Waiting on the owner
 
@@ -38,6 +36,7 @@
 
 ## Log
 
+- 2026-12-27: Published 0.2.0 to npm: the dated list and plan due (#2)
 - 2026-12-27: 0.2.0 is ready for npm: the dated list and plan due (ADR 0011, #1).
 - 2026-12-27: A dated list for what expires or is temporary, and plan due names what is close (ADR
   0011).
@@ -50,5 +49,3 @@
 - 2026-12-25: Releases v0.1.0 and v0.1.1 on GitHub, private vulnerability reporting on, the kit's
   page on macnoc.com. macOS green.
 - 2026-12-25: Published 0.1.1 to npm: four fixes from the first conversion of a real project.
-- 2026-12-25: Tried on Macnoc's own repository. Fixed: --dry-run for log, adr and ask, and question
-  ids from older lists (0.1.1, not on npm).

@@ -41,8 +41,10 @@ gave you one. Leave out any that the repository already answered.
 7. What is the next thing you want to be true about this project? That becomes the next phase.
 8. What here handles personal data, money or secrets, and are there rules it must follow
    (GDPR, an app store's policy, a contract, a safety standard)?
-9. Do you use Macnoc? If so, should I ask for approvals on your phone (`guides/macnoc.md`)?
-10. Only when something would be replaced or removed (step 4): this is what I want to move,
+9. Does anything here end on a date that the repository doesn't show: a certificate, a key, a
+   trial, a domain?
+10. Do you use Macnoc? If so, should I ask for approvals on your phone (`guides/macnoc.md`)?
+11. Only when something would be replaced or removed (step 4): this is what I want to move,
     replace and delete. Is that all right?
 
 If the owner doesn't answer all of them, write the open ones in `planning/questions.md` with
@@ -74,6 +76,8 @@ your recommendation, and carry on with what you know.
   apply. Create the next phase from `phases/_template.md`. A project that already has phases
   keeps them, and the next one gets the next number.
 - **`STATUS.md`**: what exists and runs today under Now, and what comes first under Next.
+- **`dated.md`**: a line for each thing you found that expires or is only here for now, and for
+  what the owner named.
 - **CI**: `.github/workflows/planning.yml` runs the planning check on GitHub, on pushes to
   `main`. Change the branch if yours has another name. If the project has a CI pipeline
   already, you can add the one command `node planning/plan.mjs check` there and delete the
@@ -85,7 +89,7 @@ your recommendation, and carry on with what you know.
 
 Skip this in a new project. Project memory that lives somewhere else moves in, each fact to
 its one home (`planning/README.md` → Where a fact goes). Prepare it before you ask, and
-replace or delete only after the owner has said yes to question 10.
+replace or delete only after the owner has said yes to question 11.
 
 - **Files the installer kept.** Where the project had its own `AGENTS.md` or
   `planning/README.md`, the kit's version is beside it as `planning/AGENTS.template.md` or

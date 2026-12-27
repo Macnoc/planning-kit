@@ -10,6 +10,7 @@ the start of every session. Everything else is read when a task needs it, or fou
 | `STATUS.md`           | **Every session, first.** State, not live, next, blocked, log. | 60 lines   |
 | `owner.md`            | The owner asks what waits on them, or work is blocked on them. | 80 lines   |
 | `questions.md`        | A decision waits on the owner, or the owner answers one.       | 60 lines   |
+| `dated.md`            | Something that ends is made or renewed. `plan due` reads it.   | 60 lines   |
 | `ROADMAP.md`          | Planning across phases, or a phase changes state.              | 60 lines   |
 | `phases/<phase>.md`   | Working inside that phase.                                     | 80 lines   |
 | `specs/<name>.md`     | Building or changing that part of the product.                 | 150 lines  |
@@ -37,6 +38,7 @@ Every fact has one home, and other files point to it. `STATUS.md` is a page of p
 | A trap found the hard way                                | A comment at the code, or `AGENTS.md` → Traps     |
 | A decision the owner owes                                | `questions.md`                                    |
 | Something only the owner can do                          | `owner.md`                                        |
+| What expires on a date, or is only here for now          | `dated.md`                                        |
 | Work left in a phase                                     | The phase file                                    |
 | How we work                                              | `AGENTS.md` and `guides/`                         |
 
@@ -62,6 +64,10 @@ Every fact has one home, and other files point to it. `STATUS.md` is a page of p
   answers, write the answer on the item, turn a lasting answer into a decision record, and
   tick it. `plan tidy` archives it.
 - **Owner's list:** tick a line when it is done. `plan tidy` archives it.
+- **Dated lines** are `- [ ] YYYY-MM-DD: what ends. How to renew or remove it`, with the day it
+  ends or should be gone. Whoever makes the thing writes the line, in the same change.
+  `plan due` names what is two weeks away or late, and `plan check` notes it without failing.
+  Tick what is renewed or gone, and write a new line for the next date.
 - **Specs** may start with front matter that lists `paths`, like a decision record.
 - **Dates** are absolute (`2026-12-14`), never "yesterday".
 - **TODOs in code** name a phase: `TODO(P1): ...`. Searching for `TODO(P1)` lists its debt.

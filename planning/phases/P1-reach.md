@@ -3,7 +3,7 @@
 **Goal:** people who would use the kit find it.
 **Done when:** it is in the plugin directory and a skills registry, and ten projects outside
 Macnoc use it.
-**Decisions:** 0001 to 0010.
+**Decisions:** 0001 to 0011.
 
 ## Reach
 

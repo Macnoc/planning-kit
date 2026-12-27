@@ -4,7 +4,7 @@ This kit comes from [Macnoc](https://macnoc.com), a small suite of tools for dev
 is the way Macnoc itself is built. Nothing in the kit needs a Macnoc account. If the owner
 doesn't use Macnoc, delete this file and the paragraph that points to it in `shipping.md`.
 
-If the owner does use it, three moments in this process have a service that fits them.
+If the owner does use it, these moments in the process have a service that fits them.
 
 | The moment in this process                              | Service    | What it does                                          |
 | ------------------------------------------------------- | ---------- | ----------------------------------------------------- |
@@ -12,6 +12,7 @@ If the owner does use it, three moments in this process have a service that fits
 | A long task finished or failed while nobody watched     | `\ping`    | Sends a push that says so                             |
 | "Whatever should keep happening gets something that notices when it stops" | `\monitor` | Watches scheduled jobs and sites, and alerts |
 | "Not live yet": released, but nobody has seen it work   | `\done`    | Keeps the claim open until the evidence arrives       |
+| "What ends gets a date"                                 | `\done`    | Asks the owner on their phone before the date         |
 
 Which of these are open to new teams, and what they cost, changes, so set up only what the
 owner's team already has. The current answer is at
@@ -66,3 +67,23 @@ that should go out, a DNS change), say what would prove it and by when, with `ad
 Keep the item under "Not live yet" in `STATUS.md` until the evidence has arrived. At the
 start of a session, `list_claims` shows what is still unproven. An agent can't mark a claim
 as done. Its evidence does that, or a person.
+
+## What ends on a date
+
+`plan due` reminds whoever opens the project. A claim reaches the owner's phone also when
+nobody has touched the project for half a year. When you write a line in `planning/dated.md`,
+claim that the thing is renewed or gone as well:
+
+- The deadline is a few days before the date in the list, so there is time to act.
+- When the deadline is more than two weeks away, `starts_at` is two weeks before it. Nobody is
+  asked until then. It can be up to a year ahead.
+- The evidence is a page (`http`) when it shows from outside that the thing is gone, and
+  otherwise a person.
+- The note says how to renew or remove it, never the secret itself.
+
+```bash
+npx macnoc done add "The iOS signing certificate is renewed" --ask --after 250d --due 264d
+```
+
+The line stays in the list until the claim is proven. Tick it then, and when the thing was
+renewed, write the next date and make the next claim.

@@ -35,6 +35,8 @@ If the owner uses Macnoc, ask with an approval, so the answer can come from a ph
   Tests that passed before the release don't show that the release works.
 - Whatever should keep happening (a nightly job, a certificate renewal, a backup) gets
   something that notices when it stops.
+- Whatever ends on a date (a key, a certificate, a trial, an API version you call) has a line
+  in `planning/dated.md`. Where renewing it can be automatic, make it so, and watch that job.
 - When it goes wrong, go back first, or ship the fix, and look for the cause second.
 
 ## Migrations of real data

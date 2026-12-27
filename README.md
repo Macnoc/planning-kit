@@ -62,6 +62,7 @@ planning/
   ROADMAP.md              the phases and what ends each one
   owner.md                what only you can do
   questions.md            what only you can decide, each with a recommendation
+  dated.md                what expires or is only here for now, each with its date
   phases/                 the task list of each phase
   specs/                  what each part of the product is and does
   decisions/              one record for each decision, with a generated index
@@ -93,10 +94,10 @@ show the shape of the growth and not what yours will measure.
 
 | Sessions | Decisions | Read every session | Whole folder    | Share read |
 | -------: | --------: | -----------------: | --------------: | ---------: |
-|        0 |         1 |      ~1,650 tokens |  ~12,200 tokens |      13.4% |
-|       50 |        17 |      ~1,800 tokens |  ~17,000 tokens |      10.6% |
-|      250 |        84 |      ~1,800 tokens |  ~36,400 tokens |       4.9% |
-|    1,000 |       334 |      ~1,800 tokens | ~118,200 tokens |       1.5% |
+|        0 |         1 |      ~1,700 tokens |  ~12,900 tokens |      13.2% |
+|       50 |        17 |      ~1,850 tokens |  ~17,700 tokens |      10.6% |
+|      250 |        84 |      ~1,850 tokens |  ~37,000 tokens |       5.1% |
+|    1,000 |       334 |      ~1,850 tokens | ~118,900 tokens |       1.6% |
 
 Reading less is not the goal in itself. An agent follows short instructions more closely than
 long ones, and a status file that holds only what is true now can't contradict itself.
@@ -107,7 +108,8 @@ More detail: [docs/how-it-works.md](docs/how-it-works.md).
 
 `AGENTS.md` gives every session the same five steps.
 
-1. **Start.** Read `planning/STATUS.md`, and other files only when the task touches them.
+1. **Start.** Read `planning/STATUS.md`, see what is `due`, and read other files only when the
+   task touches them.
 2. **Work.** Follow the active phase and tick a task when it meets the definition of done.
 3. **Decide.** A choice that binds later work gets a decision record. An accepted decision is
    never worked around quietly. A new record supersedes it.
@@ -118,6 +120,20 @@ More detail: [docs/how-it-works.md](docs/how-it-works.md).
 The story of what was found and fixed belongs in the pull request and the decision record.
 The status file says what is true now and points to the rest.
 
+## What ends
+
+An agent makes things that stop working later, like a client secret that lasts six months, and
+things that were only for now, like an open debug endpoint. The session that knew about them is
+over long before the date. So each one gets a line in `planning/dated.md` when it is made:
+
+```markdown
+- [ ] 2027-06-20: Client secret for Sign in with Apple. Sign a new one with `scripts/apple-secret`.
+```
+
+`plan due` names what is two weeks away or late, and every session starts with it. `plan check`
+mentions it too and never fails on it, so a build doesn't turn red because of what day it is.
+It reminds whoever opens the project. Nothing runs when nobody does.
+
 ## The tool
 
 `planning/plan.mjs` is one file that is copied into your repository. It has no dependencies,
@@ -126,6 +142,7 @@ never uses the network, never starts a process and writes only inside `planning/
 ```bash
 node planning/plan.mjs check                     # budgets, shapes, links, index, secrets
 node planning/plan.mjs tidy                      # rotate the log, archive what is finished
+node planning/plan.mjs due                       # what expires soon, or should be gone by now
 node planning/plan.mjs log "Paged lists in the dashboard (ADR 0044, #28)."
 node planning/plan.mjs adr "Sessions live in cookies" --tags auth --paths "src/auth/**"
 node planning/plan.mjs ask "Which region?" --rec "Frankfurt, our users are in the EU."
@@ -186,13 +203,14 @@ that fit and deletes the rest.
 planning-kit is free and comes from [Macnoc](https://macnoc.com), a small suite of tools for
 developers. Nothing in the kit needs a Macnoc account, and the tool contacts no service.
 
-Three moments in the process have a Macnoc service that fits them, and
+Some moments in the process have a Macnoc service that fits them, and
 [`guides/macnoc.md`](template/planning/guides/macnoc.md) shows how to wire each one up:
 
 - `\ping` lets an agent ask you on your phone before it does something that can't be undone,
   and wait for the answer.
 - `\monitor` notices when a scheduled job or a site stops working.
-- `\done` keeps "it is done" open until there is evidence that the work holds in production.
+- `\done` keeps "it is done" open until there is evidence that the work holds in production,
+  and asks you before something expires, also when nobody has opened the project for months.
 
 If you don't use Macnoc, the kickoff removes the guide.
 

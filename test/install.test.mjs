@@ -61,6 +61,9 @@ test("init gives an empty repository a planning folder that passes its own check
   assert.equal(check.code, 0, check.err);
   assert.match(check.out, /kickoff is not finished/);
   assert.equal(r.plan("tidy").out.trim(), "planning: tidy, nothing to do");
+  // What AGENTS.md tells every session to run first works from day one.
+  assert.match(r.read("AGENTS.md"), /node planning\/plan\.mjs due/);
+  assert.match(r.plan("due").out, /nothing in planning\/dated\.md is due/);
 });
 
 test("the installed tool is the whole tool: it runs with nothing else from the kit", (t) => {
@@ -170,6 +173,8 @@ test("upgrade replaces what you left alone, keeps what you changed, and respects
   manifest.version = "0.0.9";
   r.write("planning/.kit.json", JSON.stringify(manifest));
   const status = r.read("planning/STATUS.md");
+  const dated = "# Dated\n\n- [ ] 2027-09-24: iOS signing. Renew it in the developer portal.\n";
+  r.write("planning/dated.md", dated);
   r.write("AGENTS.md", "# Ours now\n");
 
   assert.match(r.kit("upgrade", "--dry-run").out, /1 would be replaced, 1 would be added/);
@@ -186,6 +191,8 @@ test("upgrade replaces what you left alone, keeps what you changed, and respects
   assert.ok(r.exists("planning/guides/profiles/cli.md"));
   assert.equal(r.read("AGENTS.md"), "# Ours now\n");
   assert.equal(r.read("planning/STATUS.md"), status);
+  assert.equal(r.read("planning/dated.md"), dated);
+  assert.ok(!r.exists("planning/dated.md.new"));
   assert.notEqual(r.manifest().version, "0.0.9");
   // The older manifest had bare hashes. Those trip secret scanners, so they are written marked.
   for (const hash of Object.values(r.manifest().files)) if (hash !== null) assert.match(hash, /^sha256:[0-9a-f]{64}$/);

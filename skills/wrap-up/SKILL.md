@@ -17,7 +17,9 @@ says something else, it wins.
 4. What only the owner can decide goes in `planning/questions.md`
    (`node planning/plan.mjs ask "<question>" --rec "<your recommendation>"`). What only the
    owner can do goes in `planning/owner.md`.
-5. Add one log line, then tidy and check:
+5. What was made in this session and expires, or is meant to be temporary, has a line in
+   `planning/dated.md` with its date, if the project has that file.
+6. Add one log line, then tidy and check:
 
    ```bash
    node planning/plan.mjs log "<what changed (ADR 0007, #12)>"
@@ -25,6 +27,6 @@ says something else, it wins.
    node planning/plan.mjs check
    ```
 
-6. Fix what the check reports. Over budget means move or cut, never raise the budget to get
+7. Fix what the check reports. Over budget means move or cut, never raise the budget to get
    past it.
-7. Tell the user what changed, what is not live yet and what waits on them.
+8. Tell the user what changed, what is not live yet and what waits on them.

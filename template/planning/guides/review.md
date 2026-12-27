@@ -10,7 +10,8 @@ whole diff, not your memory of it.
 - Would someone who has never seen this code follow it? Names say what things are, and the
   surprising parts have a comment that says why.
 - Was anything left behind: debug output, commented-out code, a TODO without a phase tag, a
-  file nothing uses any more?
+  file nothing uses any more? Something that is meant to be temporary has a date in
+  `planning/dated.md`.
 
 ## What could go wrong
 

@@ -25,7 +25,7 @@ const MANIFEST = "planning/.kit.json";
 const PROJECT_OWNED = [
   /^AGENTS\.md$/,
   /^CLAUDE\.md$/,
-  /^planning\/(STATUS|ROADMAP|owner|questions)\.md$/,
+  /^planning\/(STATUS|ROADMAP|owner|questions|dated)\.md$/,
   /^planning\/plan\.config\.json$/,
   /^planning\/KICKOFF\.md$/,
   /^planning\/phases\/P0-foundation\.md$/,

@@ -3,6 +3,16 @@
 What changed for people who use the kit. Versions follow semantic versioning: a change that
 makes `upgrade` or an existing planning folder behave differently is a new major version.
 
+## Not released
+
+- `planning/dated.md` lists what expires or is only here for now, one line each with its date.
+  `plan due` names what is two weeks away or late, `--days 30` looks further ahead, and `tidy`
+  archives what is ticked. `check` mentions what is due and never fails on it.
+- `upgrade` doesn't touch your `AGENTS.md`. In a project that has the kit already, add the step
+  "run `node planning/plan.mjs due`" to **Start** and the rule "What ends gets a date" by hand,
+  from the kit's `AGENTS.md`, and copy `dated.md` from the template.
+- `guides/macnoc.md` says how a claim in `\done` asks the owner before the date.
+
 ## 0.1.2, 2026-12-25
 
 - `init --dry-run` names every file it would write.

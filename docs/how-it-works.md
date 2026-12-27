@@ -13,7 +13,7 @@ makes the budget hold with a check.
 | Group | Files                                              | Read                                  |
 | ----- | -------------------------------------------------- | ------------------------------------- |
 | Hot   | `AGENTS.md`, `planning/STATUS.md`                  | Every session, first                  |
-| Warm  | `ROADMAP.md`, `owner.md`, `questions.md`, the active phase, specs, guides, the decision index | When the task touches it |
+| Warm  | `ROADMAP.md`, `owner.md`, `questions.md`, `dated.md`, the active phase, specs, guides, the decision index | When the task touches it |
 | Cold  | Decision records, `archive/`                       | One at a time, or through a search    |
 
 `node planning/plan.mjs stats` shows the three groups for your project.
@@ -37,6 +37,7 @@ A fact kept in two places will be updated in one of them.
 | `ROADMAP.md`          | 60 lines                     |
 | `owner.md`            | 80 lines                     |
 | `questions.md`        | 60 lines                     |
+| `dated.md`            | 60 lines                     |
 | `phases/*.md`         | 80 lines                     |
 | `specs/*.md`          | 150 lines                    |
 | `decisions/NNNN-*.md` | 80 lines                     |
@@ -69,12 +70,24 @@ skipped. `node planning/plan.mjs tidy` does the moving.
 | `STATUS.md`, the log                  | Entries past the newest 8    | `archive/YYYY-MM.md`, under Log       |
 | `owner.md`                            | Ticked items                 | `archive/YYYY-MM.md`                  |
 | `questions.md`                        | Ticked, answered questions   | `archive/YYYY-MM.md`                  |
+| `dated.md`                            | What was renewed or is gone  | `archive/YYYY-MM.md`                  |
 | `phases/<phase>.md`                   | Ticked tasks                 | `archive/phases/<phase>.md`, under the heading they had |
 | Decision records                      | Their front matter           | `decisions/INDEX.md`, rebuilt         |
 
 Nothing is deleted. An item moves only when it and everything under it is ticked. Text
 inside code blocks is left alone, and a file keeps the line endings it had. Running `tidy`
 twice changes nothing, and `--dry-run` shows what would move.
+
+## What ends on a date
+
+A key expires, a trial ends, and a debug endpoint that was open for an afternoon is still open
+in March. Whoever made it knew, and that session is over. `dated.md` has one line for each such
+thing, written when it is made. `node planning/plan.mjs due` runs at the start of a session and
+prints the lines that are two weeks away or late, so the list itself is not read every time.
+`check` notes the same and still passes: a date that goes by is nothing the change in front of
+it did. A line without a date is named too, because nothing would ever remind of it.
+
+The tool runs when somebody runs it. A project that nobody opens is not reminded.
 
 ## Decisions
 

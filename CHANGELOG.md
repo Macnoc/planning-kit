@@ -3,7 +3,7 @@
 What changed for people who use the kit. Versions follow semantic versioning: a change that
 makes `upgrade` or an existing planning folder behave differently is a new major version.
 
-## Not released
+## 0.2.0, 2026-12-27
 
 - `planning/dated.md` lists what expires or is only here for now, one line each with its date.
   `plan due` names what is two weeks away or late, `--days 30` looks further ahead, and `tidy`

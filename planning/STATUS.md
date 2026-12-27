@@ -11,6 +11,8 @@
 - The kickoff has been run to the end by an agent on scratch copies of three projects: a Go
   library, a web monorepo that had its own planning folder, and a Rust command-line tool (the
   current text). All ended with a green check. What they stumbled on is fixed.
+- Macnoc's own planning folder runs on 0.2.0 since 2026-12-27, upgraded from 0.1.1. The tool gave
+  the same answers there before and after.
 - The plugin installs from GitHub in an empty Claude Code, and both skills work there.
 - `npx planning-kit init` and `npx github:Macnoc/planning-kit init` both work: each was run in
   an empty folder with 0.2.0 on 2026-12-27. The repository is public at `github.com/Macnoc/planning-kit`.
@@ -21,9 +23,7 @@
 
 ## Next
 
-1. Upgrade Macnoc's own planning folder to 0.2.0, and add the rule "What ends gets a date" to its
-   `AGENTS.md` by hand (ADR 0011).
-2. The owner tells people about the kit. The list is in `owner.md`.
+1. The owner tells people about the kit. The list is in `owner.md`.
 
 ## Waiting on the owner
 

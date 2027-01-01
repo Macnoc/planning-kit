@@ -20,6 +20,8 @@
 ## Not live yet
 
 - Nobody outside Macnoc has used the kit.
+- The README on npm and the decision that `init` writes are those of 0.2.0. The new texts follow
+  with the next version.
 
 ## Next
 
@@ -35,6 +37,7 @@
 
 ## Log
 
+- 2027-01-01: The texts say what studies have shown about short files, and link to Macnoc's study
 - 2026-12-27: Published 0.2.0 to npm: the dated list and plan due (#2)
 - 2026-12-27: 0.2.0 is ready for npm: the dated list and plan due (ADR 0011, #1).
 - 2026-12-27: A dated list for what expires or is temporary, and plan due names what is close (ADR
@@ -47,4 +50,3 @@
   told about.
 - 2026-12-25: Releases v0.1.0 and v0.1.1 on GitHub, private vulnerability reporting on, the kit's
   page on macnoc.com. macOS green.
-- 2026-12-25: Published 0.1.1 to npm: four fixes from the first conversion of a real project.

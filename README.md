@@ -2,11 +2,11 @@
 
 Project memory for coding agents that stays small while the project grows.
 
-A coding agent starts every session knowing nothing about your project. What it reads first
-decides how well it works, and it reads that again in every session. planning-kit gives a
-repository one place for that memory: an `AGENTS.md` with a session protocol, a `planning/`
-folder where every fact has one home, and a check that fails when the files an agent reads
-first grow past their budgets.
+A coding agent starts every session knowing nothing about your project. It tends to believe
+what it reads first, and it reads that again in every session. planning-kit gives a repository
+one place for that memory: an `AGENTS.md` with a session protocol, a `planning/` folder where
+every fact has one home, and a check that fails when the files an agent reads first grow past
+their budgets.
 
 It is plain Markdown and one script without dependencies. It works with Claude Code, Codex,
 Cursor, Copilot and every other tool that reads `AGENTS.md`, and with any kind of project: a
@@ -14,15 +14,20 @@ web app, a mobile app, a service, a library, a game, firmware.
 
 ## Why a check
 
-At [Macnoc](https://macnoc.com) we kept a planning folder like this one for a long time, and
-it had a rule that the status file should stay at about 60 lines. Ten days after we wrote the
-rule, the file was 111 lines. Every session added a little and no session took anything away,
-because nothing made it.
+This kit grew out of a way of planning that we used and reworked for about a year before the
+first version. Our own folder at [Macnoc](https://macnoc.com) had a rule that the status file
+should stay at about 60 lines. Ten days after we wrote the rule, the file was 111 lines. Every
+session added a little and no session took anything away, because nothing made it.
 
 The rule started to hold on the day a check failed the build. That check is the centre of
 this kit. The status file is sixty lines when the project is a week old and sixty lines when
 it is three years old, and a tool moves what is finished into an archive so that staying
 inside the budget costs you nothing.
+
+Our file did worse than most. [Macnoc's study](https://macnoc.com/research/line-limits/) of
+979 instruction files found that 89 per cent keep the limit they set for themselves. Among
+those changed five times or more, 21 per cent were over it where no check was found, and none
+of the 36 where a check fails. The study can't say that the check is the reason.
 
 ## Install
 
@@ -99,8 +104,10 @@ show the shape of the growth and not what yours will measure.
 |      250 |        84 |      ~1,850 tokens |  ~37,000 tokens |       5.1% |
 |    1,000 |       334 |      ~1,850 tokens | ~118,900 tokens |       1.6% |
 
-Reading less is not the goal in itself. An agent follows short instructions more closely than
-long ones, and a status file that holds only what is true now can't contradict itself.
+Reading less is not the goal in itself. Every session pays for what it reads first, and a
+status file that holds only what is true now can't contradict itself. It hasn't been shown
+that an agent obeys a short file better. In [one study](https://arxiv.org/abs/2605.10039),
+Claude Code followed a simple instruction about as often at 25 lines as at 500.
 
 More detail: [docs/how-it-works.md](docs/how-it-works.md).
 

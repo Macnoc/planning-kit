@@ -3,9 +3,9 @@
 ## The idea
 
 A coding agent reads a few files at the start of every session. Those files are a running
-cost, and they shape everything the session does. When they only grow, three things happen:
-the session costs more, the agent follows the instructions less closely, and the facts that
-matter end up under the story of how they came to be.
+cost, and the agent tends to believe them. When they only grow, three things happen: the
+session costs more, what is no longer true is left standing, and the facts that matter end up
+under the story of how they came to be.
 
 So the kit sorts project memory by how often it is needed, gives each file a budget, and
 makes the budget hold with a check.

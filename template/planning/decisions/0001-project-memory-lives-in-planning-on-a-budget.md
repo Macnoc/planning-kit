@@ -9,10 +9,10 @@ paths: ["planning/**", "AGENTS.md"]
 
 ## Context
 
-A coding agent starts every session knowing nothing about this project. What it reads first
-decides how well it works, and what it reads is paid for again in every session. Memory that
-only grows gets slower, costlier and less accurate with time, because the facts that matter
-end up under the story of how they came to be.
+A coding agent starts every session knowing nothing about this project. It tends to believe
+what it reads first, and what it reads is paid for again in every session. Memory that only
+grows gets costlier and less accurate with time, because what is no longer true is left
+standing and the facts that matter end up under the story of how they came to be.
 
 ## Decision
 

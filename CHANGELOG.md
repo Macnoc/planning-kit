@@ -3,6 +3,12 @@
 What changed for people who use the kit. Versions follow semantic versioning: a change that
 makes `upgrade` or an existing planning folder behave differently is a new major version.
 
+## Not released yet
+
+- The README, the docs and the decision that `init` writes no longer say that an agent works
+  better with a short file, because that hasn't been shown. They say what has been measured.
+  Nothing changes in a project that has the kit already.
+
 ## 0.2.0, 2026-12-27
 
 - `planning/dated.md` lists what expires or is only here for now, one line each with its date.

@@ -14,10 +14,10 @@ web app, a mobile app, a service, a library, a game, firmware.
 
 ## Why a check
 
-At [Macnoc](https://macnoc.com) we kept a planning folder like this one for a long time, and
-it had a rule that the status file should stay at about 60 lines. Ten days after we wrote the
-rule, the file was 111 lines. Every session added a little and no session took anything away,
-because nothing made it.
+This kit grew out of a way of planning that we used and reworked for about a year before the
+first version. Our own folder at [Macnoc](https://macnoc.com) had a rule that the status file
+should stay at about 60 lines. Ten days after we wrote the rule, the file was 111 lines. Every
+session added a little and no session took anything away, because nothing made it.
 
 The rule started to hold on the day a check failed the build. That check is the centre of
 this kit. The status file is sixty lines when the project is a week old and sixty lines when
